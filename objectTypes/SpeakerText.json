@@ -1,0 +1,10 @@
+{
+	"name": "SpeakerText",
+	"plugin-id": "Text",
+	"sid": 210267470457595,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

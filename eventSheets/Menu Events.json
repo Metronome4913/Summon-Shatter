@@ -1,0 +1,517 @@
+{
+	"name": "Menu Events",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Shared Events"
+		},
+		{
+			"eventType": "variable",
+			"name": "Set",
+			"type": "string",
+			"initialValue": "1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 262570732291147
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 414070053591144
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 739952766304598,
+					"parameters": {
+						"tag": "\"Background\""
+					}
+				}
+			],
+			"sid": 990892079753394
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 952853033833331
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 296744113530754,
+					"disabled": true,
+					"parameters": {
+						"layout": "Game"
+					}
+				}
+			],
+			"sid": 162110350632150
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 918105719783206,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "Menubutton"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 961186241660209,
+					"parameters": {
+						"variable": "Set",
+						"value": "right(Menubutton.Function,len(Menubutton.Function)-4)"
+					}
+				},
+				{
+					"id": "split-string",
+					"objectClass": "Deck",
+					"sid": 718637536744968,
+					"parameters": {
+						"string": "Dictionary.GetDefault(Menubutton.Function,\"Dove,Dove,Goat,Fiend,Pigeon,Dove,Goat,Poe\")",
+						"separator": "\",\"",
+						"type": "auto"
+					}
+				}
+			],
+			"sid": 142264345752820,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menubutton",
+							"sid": 656048149636793,
+							"parameters": {
+								"instance-variable": "Function",
+								"comparison": 0,
+								"value": "\"Set 2\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "split-string",
+							"objectClass": "Deck",
+							"sid": 120868750379818,
+							"parameters": {
+								"string": "\"Goat Herd,Slime,Goat,Slime\"",
+								"separator": "\",\"",
+								"type": "auto"
+							}
+						}
+					],
+					"sid": 425264561212708,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menubutton",
+							"sid": 553792690154733,
+							"parameters": {
+								"instance-variable": "Function",
+								"comparison": 0,
+								"value": "\"Set 3\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "split-string",
+							"objectClass": "Deck",
+							"sid": 596449052163172,
+							"parameters": {
+								"string": "\"Pigeon,Poe,Pigeon Flock,Pigeon\"",
+								"separator": "\",\"",
+								"type": "auto"
+							}
+						}
+					],
+					"sid": 193225059934711,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Menubutton",
+							"sid": 325844393180702,
+							"parameters": {
+								"instance-variable": "Function",
+								"comparison": 0,
+								"value": "\"Set C\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "split-string",
+							"objectClass": "Deck",
+							"sid": 120955737605856,
+							"parameters": {
+								"string": "\"Cow,Cow,Cow,Cow\"",
+								"separator": "\",\"",
+								"type": "auto"
+							}
+						}
+					],
+					"sid": 409726511075402,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 623873369816075,
+							"parameters": {
+								"seconds": "0.2",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 301564855394902,
+							"parameters": {
+								"layout": "Game"
+							}
+						}
+					],
+					"sid": 948242750822020
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "Menubutton",
+					"sid": 246109621595057
+				}
+			],
+			"actions": [
+				{
+					"id": "spawn-another-object",
+					"objectClass": "Menubutton",
+					"sid": 908987340128408,
+					"parameters": {
+						"object": "MenuButtonText",
+						"layer": "0",
+						"image-point": "0",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "MenuButtonText",
+					"sid": 819820442779538,
+					"parameters": {
+						"text": "Menubutton.Function"
+					}
+				}
+			],
+			"sid": 455778744239891
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 274472103382891,
+					"parameters": {
+						"object": "MenuArrow"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 601931261318054,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 364649634033367,
+							"parameters": {
+								"first-value": "(cos(MenuArrow.Angle)*854)+MenuViewpoint.X",
+								"comparison": 4,
+								"second-value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 934014622942385,
+							"parameters": {
+								"first-value": "(cos(MenuArrow.Angle)*854)+MenuViewpoint.X",
+								"comparison": 2,
+								"second-value": "LayoutWidth-1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 774860354734835,
+							"parameters": {
+								"first-value": "(sin(MenuArrow.Angle)*480)+MenuViewpoint.Y",
+								"comparison": 4,
+								"second-value": "1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 847210433292758,
+							"parameters": {
+								"first-value": "(sin(MenuArrow.Angle)*480)+MenuViewpoint.Y",
+								"comparison": 2,
+								"second-value": "LayoutHeight-1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "MenuArrow",
+							"sid": 354798687702218,
+							"parameters": {
+								"instance-variable": "Valid",
+								"value": "true"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "MenuArrow",
+							"sid": 434159472191901,
+							"parameters": {
+								"opacity": "100"
+							}
+						}
+					],
+					"sid": 894658076560982
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 505804578064970
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "MenuArrow",
+							"sid": 170802530702818,
+							"parameters": {
+								"instance-variable": "Valid",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "MenuArrow",
+							"sid": 809786937608185,
+							"parameters": {
+								"opacity": "40"
+							}
+						}
+					],
+					"sid": 706942475972870
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 949669083233267,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "MenuArrow"
+					}
+				},
+				{
+					"id": "is-boolean-instance-variable-set",
+					"objectClass": "MenuArrow",
+					"sid": 343129693878779,
+					"parameters": {
+						"instance-variable": "Valid"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position",
+					"objectClass": "MenuViewpoint",
+					"sid": 191475903605650,
+					"parameters": {
+						"x": "Self.X+(cos(MenuArrow.Angle)*854)",
+						"y": "Self.Y+(sin(MenuArrow.Angle)*480)"
+					}
+				}
+			],
+			"sid": 149750313503239
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 851130823535554,
+					"parameters": {
+						"variable": "Prepared"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Participant",
+					"sid": 196401528459857,
+					"parameters": {
+						"instance-variable": "Special",
+						"comparison": 0,
+						"value": "\"Prime\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "add-to-instvar",
+					"objectClass": "Participant",
+					"sid": 217600547410081,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "Self.MaxHealth"
+					}
+				}
+			],
+			"sid": 703636427703537
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-text",
+					"objectClass": "MenuButtonText",
+					"sid": 621347147529460,
+					"parameters": {
+						"text-to-compare": "\"Set T\"",
+						"case-sensitivity": "ignore-case"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "MenuButtonText",
+					"sid": 296202189754595,
+					"parameters": {
+						"text": "\"TUTORIAL\""
+					}
+				}
+			],
+			"sid": 827518618674781
+		},
+		{
+			"eventType": "variable",
+			"name": "NeedsTutorial",
+			"type": "boolean",
+			"initialValue": "true",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 899429849885834
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 635137129968982,
+					"parameters": {
+						"variable": "NeedsTutorial"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 763927710546678,
+					"parameters": {
+						"variable": "Set",
+						"value": "\"T\""
+					}
+				},
+				{
+					"id": "split-string",
+					"objectClass": "Deck",
+					"sid": 125085549061773,
+					"parameters": {
+						"string": "Dictionary.GetDefault(\"Set T\",\"Dove,Dove,Goat,Fiend,Pigeon,Dove,Goat,Poe\")",
+						"separator": "\",\"",
+						"type": "auto"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 260609900962065,
+					"parameters": {
+						"seconds": "0.2",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 701538008264883,
+					"parameters": {
+						"layout": "Game"
+					}
+				}
+			],
+			"sid": 618041617692885,
+			"disabled": true
+		}
+	],
+	"sid": 824518688927712
+}

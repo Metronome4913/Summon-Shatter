@@ -1,0 +1,574 @@
+{
+	"name": "Shared Events",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "LoadedCardStats",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 433412116264366
+		},
+		{
+			"eventType": "variable",
+			"name": "LoadedDeck",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 300795665524560
+		},
+		{
+			"eventType": "variable",
+			"name": "LoadedDictionary",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 381377724182524
+		},
+		{
+			"eventType": "variable",
+			"name": "LoadedGame",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 192841942471863
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 517942939382613
+				}
+			],
+			"actions": [
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 168574740537427,
+					"parameters": {
+						"variable": "PillarOffset"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 290143334644773,
+					"parameters": {
+						"variable": "PillarScale"
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 498494536310938,
+					"parameters": {
+						"variable": "ScytheOffset"
+					}
+				},
+				{
+					"id": "save",
+					"objectClass": "System",
+					"sid": 100992979516051,
+					"parameters": {
+						"slot": "\"Summon/Shatter Save 1\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 648061835775218,
+					"parameters": {
+						"object-to-create": "RedCrosshair",
+						"layer": "\"Overlay\"",
+						"x": "Mouse.X",
+						"y": "Mouse.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-cursor-style2",
+					"objectClass": "Mouse",
+					"sid": 308658220646694,
+					"parameters": {
+						"cursor-style": "none"
+					}
+				}
+			],
+			"sid": 491520207466951
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 366287670929897,
+					"parameters": {
+						"variable": "LoadedCardStats"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 694182386728724,
+					"parameters": {
+						"tag": "\"Card Stats Array\"",
+						"file": "CardStats.json"
+					}
+				}
+			],
+			"sid": 506854012668680
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 595085707410677,
+					"parameters": {
+						"variable": "LoadedDeck"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 586835267831732,
+					"parameters": {
+						"tag": "\"Deck Array\"",
+						"file": "Deck.json"
+					}
+				}
+			],
+			"sid": 852654030884433
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 624391835125541,
+					"parameters": {
+						"variable": "LoadedDictionary"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 620862154646577,
+					"parameters": {
+						"tag": "\"Dictionary\"",
+						"file": "Dictionary.json"
+					}
+				}
+			],
+			"sid": 390882223649109
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 103567490785934,
+					"parameters": {
+						"tag": "\"Card Stats Array\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "load",
+					"objectClass": "CardStats",
+					"sid": 602447168999062,
+					"parameters": {
+						"json": "AJAX.LastData"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 678386616369007,
+					"parameters": {
+						"variable": "LoadedCardStats",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 443633184860058
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 145920193579027,
+					"parameters": {
+						"tag": "\"Deck Array\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "load",
+					"objectClass": "Deck",
+					"sid": 942793377120019,
+					"parameters": {
+						"json": "AJAX.LastData"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 384250589515048,
+					"parameters": {
+						"variable": "LoadedDeck",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 637664046901429
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 873769212837758,
+					"parameters": {
+						"tag": "\"Dictionary\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "load",
+					"objectClass": "Dictionary",
+					"sid": 475179768869849,
+					"parameters": {
+						"json": "AJAX.LastData"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 124295300377754,
+					"parameters": {
+						"variable": "LoadedDictionary",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 511910111902234
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 910147801770182,
+					"parameters": {
+						"variable": "LoadedCardStats"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 967965309631059,
+					"parameters": {
+						"variable": "LoadedDeck"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 535983275723616,
+					"parameters": {
+						"variable": "LoadedDictionary"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 979016244814489,
+					"parameters": {
+						"variable": "LoadedAll"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 567048656759113,
+					"parameters": {
+						"variable": "LoadedAll",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 973017225856148
+		},
+		{
+			"functionName": "CardStatXID",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "number",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "CardType",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 399956569885591
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 463673825456856,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each-element",
+							"objectClass": "CardStats",
+							"sid": 922282831369530,
+							"parameters": {
+								"axes": "x"
+							}
+						},
+						{
+							"id": "compare-at-xy",
+							"objectClass": "CardStats",
+							"sid": 299404844250351,
+							"parameters": {
+								"x": "CardStats.CurX",
+								"y": "0",
+								"comparison": 0,
+								"value": "CardType"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-function-return-value",
+							"objectClass": "Functions",
+							"sid": 638523112923452,
+							"parameters": {
+								"value": "CardStats.CurX"
+							}
+						}
+					],
+					"sid": 464834829549085
+				}
+			]
+		},
+		{
+			"functionName": "RetrieveCardStat",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "any",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Type",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 721321987528201
+				},
+				{
+					"name": "Y",
+					"type": "number",
+					"initialValue": "1",
+					"comment": "",
+					"sid": 440406773386834
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-function-return-value",
+					"objectClass": "Functions",
+					"sid": 728170824400442,
+					"parameters": {
+						"value": "CardStats.At(Functions.CardStatXID(Type),Y)"
+					}
+				}
+			],
+			"sid": 418465806036962
+		},
+		{
+			"functionName": "DeckCardXID",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "number",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "CardType",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 877219130953156
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 177978279571808,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each-element",
+							"objectClass": "Deck",
+							"sid": 246910983497548,
+							"parameters": {
+								"axes": "x"
+							}
+						},
+						{
+							"id": "compare-at-xy",
+							"objectClass": "Deck",
+							"sid": 746781799206452,
+							"parameters": {
+								"x": "Deck.CurX",
+								"y": "0",
+								"comparison": 0,
+								"value": "CardType"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-function-return-value",
+							"objectClass": "Functions",
+							"sid": 139315510808725,
+							"parameters": {
+								"value": "Deck.CurX"
+							}
+						}
+					],
+					"sid": 960523691847584
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-load-complete",
+					"objectClass": "System",
+					"sid": 578744301179916
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 889025601035564,
+					"parameters": {
+						"variable": "LoadedGame",
+						"value": "true"
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 299715229233652,
+					"parameters": {
+						"layout": "Start"
+					}
+				}
+			],
+			"sid": 481003839830721
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 497176158459125,
+					"parameters": {
+						"variable": "LoadedGame"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "load",
+					"objectClass": "System",
+					"sid": 978867853430293,
+					"parameters": {
+						"slot": "\"Summon/Shatter Save 1\""
+					}
+				}
+			],
+			"sid": 389237225359917
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 183799633004616
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position",
+					"objectClass": "RedCrosshair",
+					"sid": 860944848975141,
+					"parameters": {
+						"x": "Mouse.X-(ViewportMidX(0)-427)",
+						"y": "Mouse.Y-(ViewportMidY(0)-240)"
+					}
+				},
+				{
+					"id": "move-to-top",
+					"objectClass": "RedCrosshair",
+					"sid": 929957228497083
+				}
+			],
+			"sid": 134213994268563
+		}
+	],
+	"sid": 575746005566230
+}

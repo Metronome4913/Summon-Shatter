@@ -1,0 +1,7317 @@
+{
+	"name": "Game Events",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Shared Events"
+		},
+		{
+			"eventType": "variable",
+			"name": "PillarScale",
+			"type": "number",
+			"initialValue": "1.1",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 184228742922644
+		},
+		{
+			"eventType": "variable",
+			"name": "PillarOffset",
+			"type": "number",
+			"initialValue": "200",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 930802411975106
+		},
+		{
+			"eventType": "variable",
+			"name": "CardX",
+			"type": "number",
+			"initialValue": "50",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 108713304111719
+		},
+		{
+			"eventType": "variable",
+			"name": "SelectedCardUID",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 875188087761074
+		},
+		{
+			"eventType": "variable",
+			"name": "SelectedCardType",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 696078965203791
+		},
+		{
+			"eventType": "variable",
+			"name": "Sacrificees",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 140893425565144
+		},
+		{
+			"eventType": "variable",
+			"name": "SacrificeView",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 131475232960926
+		},
+		{
+			"eventType": "variable",
+			"name": "Prepared",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 958831544245621
+		},
+		{
+			"eventType": "variable",
+			"name": "ScytheOffset",
+			"type": "number",
+			"initialValue": "80",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 551315192267323
+		},
+		{
+			"eventType": "variable",
+			"name": "ControlBind",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 172036890579304
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 118081823401632
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 430025420508931,
+					"parameters": {
+						"variable": "Prepared",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "Background",
+					"sid": 110868226824619,
+					"parameters": {
+						"color": "rgbEx(random(15,100),random(15,100),random(15,100))"
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 852023841792282,
+					"parameters": {
+						"object-to-create": "Scythe",
+						"layer": "\"Overlay\"",
+						"x": "Mouse.X+ScytheOffset",
+						"y": "Mouse.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"callFunction": "InitializeField",
+					"sid": 937604223276677
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 142501676814590,
+					"parameters": {
+						"seconds": "14",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 533291374777361,
+					"parameters": {
+						"audio-file": "Base theme (new cropped)",
+						"loop": "looping",
+						"volume": "0",
+						"stereo-pan": "0",
+						"tag-optional": "\"Background\""
+					}
+				}
+			],
+			"sid": 924754127081997
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 322466395557495
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 264372643071812,
+					"parameters": {
+						"variable": "Sacrificees",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "MouseSelectionExtensionCircle",
+					"sid": 866141125701682,
+					"parameters": {
+						"x": "Mouse.X",
+						"y": "Mouse.Y"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "Scythe",
+					"sid": 889606727110797,
+					"parameters": {
+						"x": "Mouse.X+ScytheOffset",
+						"y": "Mouse.Y"
+					}
+				}
+			],
+			"sid": 818130231028937,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 589537265005996,
+							"parameters": {
+								"object": "Combatant"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 176292775934829,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Combatant",
+									"sid": 655275664212431,
+									"parameters": {
+										"instance-variable": "MarkedForSacrifice"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 838332392955958,
+									"parameters": {
+										"variable": "Sacrificees",
+										"value": "Functions.RetrieveCardStat(Combatant.Type,6)"
+									}
+								},
+								{
+									"id": "set-default-color",
+									"objectClass": "Combatant",
+									"sid": 294681355065471,
+									"parameters": {
+										"color": "rgbEx(100, 40, 40)"
+									}
+								}
+							],
+							"sid": 450750174895366
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 615815271975786
+								}
+							],
+							"actions": [
+								{
+									"id": "set-default-color",
+									"objectClass": "Combatant",
+									"sid": 763824793849338,
+									"parameters": {
+										"color": "rgbEx(100, 100, 100)"
+									}
+								}
+							],
+							"sid": 670755932867388
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-timer",
+									"objectClass": "Combatant",
+									"sid": 542775352700883,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"Cooldown\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 713639596608865,
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "Damage",
+									"type": "number",
+									"initialValue": "2.3",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 696717921567557
+								},
+								{
+									"eventType": "variable",
+									"name": "TargetUID",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 451813393671303
+								},
+								{
+									"eventType": "variable",
+									"name": "DamagesDirectly",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 904322726927520
+								},
+								{
+									"eventType": "variable",
+									"name": "Type",
+									"type": "string",
+									"initialValue": "",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 823005838474622
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 857580712075551,
+											"parameters": {
+												"variable": "Type",
+												"value": "Combatant.Type"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 715893569051558,
+											"parameters": {
+												"variable": "Damage",
+												"value": "Functions.RetrieveCardStat(Combatant.Type,2)*Functions.RetrieveCardStat(Combatant.Type,9)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 779642408449709,
+											"parameters": {
+												"variable": "TargetUID",
+												"value": "Combatant.TargetUID"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 258943238801018,
+											"parameters": {
+												"variable": "DamagesDirectly",
+												"value": "Functions.RetrieveCardStat(Combatant.Type,11)"
+											}
+										}
+									],
+									"sid": 983140477545593,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 406511624201495,
+													"parameters": {
+														"first-value": "distance(Combatant.X,Combatant.Y,Combatant.TargetX,Combatant.TargetY)",
+														"comparison": 2,
+														"second-value": "50"
+													}
+												},
+												{
+													"id": "pick-all",
+													"objectClass": "System",
+													"sid": 618968084978841,
+													"parameters": {
+														"object": "Participant"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "Participant",
+													"sid": 581571093809785,
+													"parameters": {
+														"unique-id": "TargetUID"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 766621634653709,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 552239240490704,
+															"parameters": {
+																"variable": "DamagesDirectly",
+																"comparison": 4,
+																"value": "0.8"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "subtract-from-instvar",
+															"objectClass": "Participant",
+															"sid": 292856561297197,
+															"parameters": {
+																"instance-variable": "Health",
+																"value": "Damage"
+															}
+														}
+													],
+													"sid": 762688182620822
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Combatant",
+													"sid": 699000986241746,
+													"parameters": {
+														"instance-variable": "Type",
+														"comparison": 0,
+														"value": "\"Swine Pike\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 704215235432329,
+													"parameters": {
+														"first-value": "distance(Combatant.X,Combatant.Y,Combatant.TargetX,Combatant.TargetY)",
+														"comparison": 2,
+														"second-value": "150"
+													}
+												},
+												{
+													"id": "pick-all",
+													"objectClass": "System",
+													"sid": 124500070864619,
+													"parameters": {
+														"object": "Participant"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "Participant",
+													"sid": 311140531610641,
+													"parameters": {
+														"unique-id": "TargetUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 121169211422240,
+													"parameters": {
+														"object-to-create": "ProjectileVisual",
+														"layer": "\"Peasants\"",
+														"x": "Combatant.X",
+														"y": "Combatant.Y",
+														"create-hierarchy": false,
+														"template-name": "\"Fly\""
+													}
+												},
+												{
+													"id": "set-angle-toward-position",
+													"objectClass": "ProjectileVisual",
+													"sid": 701641425322434,
+													"parameters": {
+														"x": "Participant.X",
+														"y": "Participant.Y"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "ProjectileVisual",
+													"sid": 674098195851375,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "distance(Combatant.X,Combatant.Y,Participant.X,Participant.Y)*4"
+													}
+												},
+												{
+													"callFunction": "CreateHitbox",
+													"sid": 565263040908030,
+													"parameters": [
+														"Participant.X",
+														"Participant.Y",
+														"\"Circle\"",
+														"\"Normal\"",
+														"Combatant.Team",
+														true,
+														"0",
+														"5",
+														"5",
+														"Functions.RetrieveCardStat(Combatant.Type,2)*Functions.RetrieveCardStat(Combatant.Type,9)",
+														"0.25"
+													]
+												}
+											],
+											"sid": 696630568420565
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Combatant",
+													"sid": 992175669990801,
+													"parameters": {
+														"instance-variable": "Type",
+														"comparison": 0,
+														"value": "\"Rooster Pike\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 558082039877976,
+													"parameters": {
+														"first-value": "distance(Combatant.X,Combatant.Y,Combatant.TargetX,Combatant.TargetY)",
+														"comparison": 2,
+														"second-value": "150"
+													}
+												},
+												{
+													"id": "pick-all",
+													"objectClass": "System",
+													"sid": 101731868120986,
+													"parameters": {
+														"object": "Participant"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "Participant",
+													"sid": 899143932039558,
+													"parameters": {
+														"unique-id": "TargetUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 856362156052201,
+													"parameters": {
+														"object-to-create": "ProjectileVisual",
+														"layer": "\"Peasants\"",
+														"x": "Combatant.X",
+														"y": "Combatant.Y",
+														"create-hierarchy": false,
+														"template-name": "\"Rooster Egg\""
+													}
+												},
+												{
+													"id": "set-angle-of-motion",
+													"objectClass": "ProjectileVisual",
+													"sid": 327888468597797,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"angle": "angle(ProjectileVisual.X,ProjectileVisual.Y,Participant.X,Participant.Y)"
+													}
+												},
+												{
+													"id": "set-speed",
+													"objectClass": "ProjectileVisual",
+													"sid": 865361671790652,
+													"behaviorType": "Bullet",
+													"parameters": {
+														"speed": "distance(Combatant.X,Combatant.Y,Participant.X,Participant.Y)"
+													}
+												},
+												{
+													"callFunction": "CreateHitbox",
+													"sid": 407810664018270,
+													"parameters": [
+														"Participant.X",
+														"Participant.Y",
+														"\"Circle\"",
+														"\"Normal\"",
+														"Combatant.Team",
+														false,
+														"rgbEx(100,100,100)",
+														"50",
+														"50",
+														"Functions.RetrieveCardStat(Combatant.Type,2)*Functions.RetrieveCardStat(Combatant.Type,9)",
+														"1"
+													]
+												},
+												{
+													"id": "wait",
+													"objectClass": "System",
+													"sid": 363529112363163,
+													"parameters": {
+														"seconds": "1",
+														"use-timescale": true
+													}
+												},
+												{
+													"id": "set-active",
+													"objectClass": "ProjectileVisual",
+													"sid": 639801217614840,
+													"behaviorType": "Sine",
+													"parameters": {
+														"state": "inactive"
+													}
+												}
+											],
+											"sid": 501209408828025
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "Combatant",
+													"sid": 713798362045428,
+													"parameters": {
+														"instance-variable": "Type",
+														"comparison": 0,
+														"value": "\"Milk Bottle\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 181462295413185,
+													"parameters": {
+														"first-value": "distance(Combatant.X,Combatant.Y,Combatant.TargetX,Combatant.TargetY)",
+														"comparison": 2,
+														"second-value": "Functions.RetrieveCardStat(\"Milk Bottle\",10)+3"
+													}
+												},
+												{
+													"id": "pick-all",
+													"objectClass": "System",
+													"sid": 459788385957684,
+													"parameters": {
+														"object": "Participant"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "Participant",
+													"sid": 957705482873326,
+													"parameters": {
+														"unique-id": "TargetUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "destroy",
+													"objectClass": "Combatant",
+													"sid": 770349331843140
+												}
+											],
+											"sid": 429118714338880
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Combatant",
+											"sid": 485326517826217,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Beaver\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "CreateCombatant",
+											"sid": 699329492642960,
+											"parameters": [
+												"Combatant.X",
+												"Combatant.Y",
+												"\"Dam\"",
+												"\"Base\"",
+												"Combatant.Team"
+											]
+										}
+									],
+									"sid": 330676858609654
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "Combatant",
+									"sid": 803764916870681,
+									"parameters": {
+										"comparison": 2,
+										"x-co-ordinate": "0"
+									}
+								},
+								{
+									"id": "compare-y",
+									"objectClass": "Combatant",
+									"sid": 348433624427782,
+									"parameters": {
+										"comparison": 2,
+										"y-co-ordinate": "0"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "Combatant",
+									"sid": 664620464470335,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "LayoutWidth"
+									}
+								},
+								{
+									"id": "compare-y",
+									"objectClass": "Combatant",
+									"sid": 195173793615102,
+									"parameters": {
+										"comparison": 4,
+										"y-co-ordinate": "LayoutHeight"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-at-angle",
+									"objectClass": "Combatant",
+									"sid": 865455738216050,
+									"parameters": {
+										"angle": "angle(Combatant.X,Combatant.Y,Combatant.TargetX,Combatant.TargetY)",
+										"distance": "dt*Combatant.Pathfinding.MaxSpeed"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "Combatant",
+									"sid": 685805498652197,
+									"behaviorType": "Pathfinding",
+									"parameters": {
+										"speed": "Combatant.Pathfinding.MaxSpeed"
+									}
+								}
+							],
+							"sid": 981147069459586,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-children",
+									"objectClass": "Combatant",
+									"sid": 517512414439945,
+									"parameters": {
+										"child": "SacrificeIndicator",
+										"which": "own"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 530053614606453,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 289994611075592,
+											"parameters": {
+												"variable": "SacrificeView"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Combatant",
+											"sid": 246992522982450,
+											"parameters": {
+												"instance-variable": "Team",
+												"comparison": 0,
+												"value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-width",
+											"objectClass": "SacrificeIndicator",
+											"sid": 749831248417942,
+											"parameters": {
+												"width": "Functions.RetrieveCardStat(Combatant.Type,6)*10.6"
+											}
+										},
+										{
+											"id": "set-position",
+											"objectClass": "SacrificeIndicator",
+											"sid": 728771844795978,
+											"parameters": {
+												"x": "Combatant.X-(SacrificeIndicator.Width/2)",
+												"y": "Combatant.BBoxTop"
+											}
+										}
+									],
+									"sid": 597556656433183
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 490903558595706
+										}
+									],
+									"actions": [
+										{
+											"id": "set-width",
+											"objectClass": "SacrificeIndicator",
+											"sid": 460931899467714,
+											"parameters": {
+												"width": "0"
+											}
+										}
+									],
+									"sid": 316392817321355
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Combatant",
+									"sid": 813055303547624,
+									"parameters": {
+										"instance-variable": "Type",
+										"comparison": 0,
+										"value": "\"Crab\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-max-speed",
+									"objectClass": "Combatant",
+									"sid": 565832001142345,
+									"behaviorType": "Pathfinding",
+									"parameters": {
+										"speed": "Self.Pathfinding.MaxSpeed+(dt*3)"
+									}
+								}
+							],
+							"sid": 615615944082630
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "CardImage",
+							"sid": 506705855325519,
+							"parameters": {
+								"which": "nearest",
+								"x": "0",
+								"y": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "CardImage",
+							"sid": 256131084511697,
+							"parameters": {
+								"animation": "Deck.At(0)",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 708089694253241
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 922836564022298,
+					"parameters": {
+						"interval-seconds": "4"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 415855800139233,
+					"parameters": {
+						"object-to-create": "Background",
+						"layer": "\"Background\"",
+						"x": "854",
+						"y": "480",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "Background",
+					"sid": 873987473916105,
+					"parameters": {
+						"color": "rgbEx(random(15,70),random(15,70),random(15,70))"
+					}
+				},
+				{
+					"id": "move-to-bottom",
+					"objectClass": "Background",
+					"sid": 466210843829075
+				}
+			],
+			"sid": 627904429645555
+		},
+		{
+			"functionName": "InitializeField",
+			"functionDescription": "Initialize the map for a game. Will make compatible with different map types.",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 630750782257074,
+					"parameters": {
+						"variable": "ControlBind",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 642951536611943,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "PillarOffset",
+						"y": "125",
+						"create-hierarchy": true,
+						"template-name": "\"Lesser\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 342393333197753,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "PillarOffset+35",
+						"y": "265",
+						"create-hierarchy": true,
+						"template-name": "\"Lesser\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 341377758377577,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "PillarOffset",
+						"y": "480-75",
+						"create-hierarchy": true,
+						"template-name": "\"Lesser\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 277741017006135,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "PillarOffset-40",
+						"y": "265",
+						"create-hierarchy": true,
+						"template-name": "\"Prime\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 611860056060723,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "854-(PillarOffset)",
+						"y": "125",
+						"create-hierarchy": true,
+						"template-name": "\"LesserEnemy\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 440010249238887,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "854-(PillarOffset+35)",
+						"y": "265",
+						"create-hierarchy": true,
+						"template-name": "\"LesserEnemy\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 639291938396432,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "854-(PillarOffset)",
+						"y": "480-75",
+						"create-hierarchy": true,
+						"template-name": "\"LesserEnemy\""
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 852280778789734,
+					"parameters": {
+						"object-to-create": "Pillar",
+						"layer": "\"Peasants\"",
+						"x": "854-(PillarOffset-40)",
+						"y": "265",
+						"create-hierarchy": true,
+						"template-name": "\"PrimeEnemy\""
+					}
+				},
+				{
+					"callFunction": "CreateCard",
+					"sid": 738275291870980,
+					"disabled": true,
+					"parameters": [
+						"CardX",
+						"60",
+						"\"Dove\"",
+						"\"Base\""
+					]
+				},
+				{
+					"callFunction": "CreateCard",
+					"sid": 558101582120827,
+					"disabled": true,
+					"parameters": [
+						"CardX",
+						"180",
+						"\"Dove\"",
+						"\"Base\""
+					]
+				},
+				{
+					"callFunction": "CreateCard",
+					"sid": 495605110475475,
+					"disabled": true,
+					"parameters": [
+						"CardX",
+						"300",
+						"\"Goat\"",
+						"\"Base\""
+					]
+				}
+			],
+			"sid": 520564237996142,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"callFunction": "SetNewCard",
+							"sid": 616027856462243,
+							"parameters": [
+								"\"\""
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 109378935122014,
+							"parameters": {
+								"seconds": "0.25",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "SetNewCard",
+							"sid": 706180873198146,
+							"parameters": [
+								"\"\""
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 400520105837425,
+							"parameters": {
+								"seconds": "0.25",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "SetNewCard",
+							"sid": 894560445300920,
+							"parameters": [
+								"\"\""
+							]
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 854095519750458,
+							"parameters": {
+								"seconds": "0.25",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "SetNewCard",
+							"sid": 104528031408407,
+							"parameters": [
+								"\"\""
+							]
+						}
+					],
+					"sid": 590087159599223,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 549588777107131,
+									"parameters": {
+										"variable": "Set",
+										"comparison": 0,
+										"value": "\"T\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 493647288185962,
+									"parameters": {
+										"object-to-create": "Morgi",
+										"layer": "\"Overlay\"",
+										"x": "625",
+										"y": "-300",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "move-to-position",
+									"objectClass": "Morgi",
+									"sid": 221672582846118,
+									"behaviorType": "MoveTo",
+									"parameters": {
+										"x": "Self.X",
+										"y": "random(-50,0)",
+										"mode": "direct"
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 435863414295535,
+									"parameters": {
+										"tag": "\"Morgi Arrived\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 421944244285313,
+									"parameters": {
+										"seconds": "0.5",
+										"use-timescale": true
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 112149630209906,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"I'm Morgi! I'll be giving you a refresher on how this works.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 247166438390882,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 760840009531633,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Over to the left are your cards. Click one of the cards displaying a white bird (dove).\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 533582372339844,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Select\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 124786675033375,
+									"parameters": {
+										"tag": "\"Selected Card Dove\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 110038174689184,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Now, click anywere that's on the left half of the screen, and NOT on a card or the wooden board they're on.\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 571506914333948,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Summon\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 948098738749099,
+									"parameters": {
+										"tag": "\"Summoned Dove\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 619159059820261,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Now, click the other card displaying a white bird (dove).\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 623546949334174,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Select\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 950012544733548,
+									"parameters": {
+										"tag": "\"Selected Card Dove\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 647586948131554,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Now, click anywhere that's on the left side of the screen (and not on a card).\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 418689447386187,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Summon\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 963265006928312,
+									"parameters": {
+										"tag": "\"Summoned Dove\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 942674234038134,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Now, click the card displaying a goat.\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 854540406826819,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Select\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 311173260928871,
+									"parameters": {
+										"tag": "\"Selected Card Goat\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 733097164279401,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Now, click on those two birds (doves) (the ones that are moving around on screen, not cards).\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 730396944131542,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Mark\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 531049488182513,
+									"parameters": {
+										"tag": "\"CanSummon\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 325290809465072,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Now, click on a valid space (left side of the screen, not a card, etc, etc. Same rules as with the doves).\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 636016487285323,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Summon\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 812896438722754,
+									"parameters": {
+										"tag": "\"Summoned Goat\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 327928733983244,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Congrats! You just summoned a goat by sacrificing two birds.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 563832040763801,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 176639248157834,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Goats are special. They're worth four (4) sacrifices. Basically everything else is worth 1.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 970872564294274,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 782639318518113,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"You can see stats like that on the display to my left (top-middle of the screen).\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 320631691755679,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 115583378579388,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Anyway, goats being worth four sacrifices is very convenient, because you have a demon (fiend) that costs four. Go summon it, just like you did the goat.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 862345007300940,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "DialogueBox",
+									"sid": 187079209396992
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 744505355145653,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Select\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 254989599807324,
+									"parameters": {
+										"tag": "\"Selected Card Fiend\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 607225207863184,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Mark\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 829658191145786,
+									"parameters": {
+										"tag": "\"CanSummon\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 803573600917173,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"Summon\""
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 287716419493919,
+									"parameters": {
+										"tag": "\"Summoned Fiend\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 658649727605994,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Good job! you might have noticed that there were four crystal thingies over the goat and not one, like with the doves. Those crystal thingies show how many sacrifices something is worth.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 949195654786250,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 473030868967684,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"If it doesn't have any, then it can't even be sacrificed.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 855023021120415,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 972537514605208,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"And even this fiend is only worth one sacrifice. If you wanted another goat for any reason, a fiend is only worth as much as a dove.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 165732352919390,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 220598889469687,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Oh also, enemies will start appearing, too. Don't worry, though- your cards will also refill, so you can fight back.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 415313949167908,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 823589155655392,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Your goal is to have your guys destroy big crystal on the left, and keep the one on the left.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 258546285644491,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 732744022744177,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"You also might have noticed a little red trash icon by each of your cards, that lets you burn that card to make space for more.\"",
+										"16"
+									]
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 207356109158245,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"callFunction": "SetDialogue",
+									"sid": 180915192599035,
+									"parameters": [
+										"\"Morgi\"",
+										"\"Morgi\"",
+										"\"Okay that's it, bye!\"",
+										"16"
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 397232176586647,
+									"parameters": {
+										"variable": "ControlBind",
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 443591666288804,
+									"parameters": {
+										"variable": "Prepared",
+										"value": "true"
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 134188941242724,
+									"parameters": {
+										"tag": "\"Free Click\""
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "DialogueBox",
+									"sid": 816739276300085
+								},
+								{
+									"id": "move-to-position",
+									"objectClass": "Morgi",
+									"sid": 889803805067018,
+									"behaviorType": "MoveTo",
+									"parameters": {
+										"x": "Self.X",
+										"y": "-300",
+										"mode": "direct"
+									}
+								},
+								{
+									"id": "wait-for-signal",
+									"objectClass": "System",
+									"sid": 238792999717667,
+									"disabled": true,
+									"parameters": {
+										"tag": "\"Tutorial Complete\""
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 212932394673152,
+									"disabled": true,
+									"parameters": {
+										"variable": "Prepared",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 183235266981950,
+									"parameters": {
+										"variable": "NeedsTutorial",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 819940300623448
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 219414844114607
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 679495623380154,
+									"parameters": {
+										"variable": "Prepared",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 503742204671010
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 306713621593196,
+							"parameters": {
+								"variable": "Set",
+								"comparison": 0,
+								"value": "\"C\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCard",
+							"sid": 227120577522621,
+							"parameters": [
+								"CardX",
+								"420",
+								"\"Milkfiend\"",
+								"\"Base\""
+							]
+						}
+					],
+					"sid": 427222057146674,
+					"disabled": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 612052345557937
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCard",
+							"sid": 422285215790916,
+							"parameters": [
+								"CardX",
+								"420",
+								"\"Fiend\"",
+								"\"Base\""
+							]
+						}
+					],
+					"sid": 169282781018959,
+					"disabled": true
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "Pillar",
+					"sid": 151846332954831
+				}
+			],
+			"actions": [
+				{
+					"id": "set-size",
+					"objectClass": "Pillar",
+					"sid": 891628481067660,
+					"parameters": {
+						"width": "Self.Width*PillarScale",
+						"height": "Self.Height*PillarScale"
+					}
+				}
+			],
+			"sid": 504984691173453
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 638841053773305,
+					"parameters": {
+						"object": "CardBase"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "CardBase",
+					"sid": 552245479633420,
+					"parameters": {
+						"child": "CardBorder",
+						"which": "own"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "CardBase",
+					"sid": 463041982906993,
+					"parameters": {
+						"child": "CardImage",
+						"which": "own"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "CardBase",
+					"sid": 847601272301253,
+					"parameters": {
+						"child": "Firetrash",
+						"which": "own"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-scale",
+					"objectClass": "CardImage",
+					"sid": 618503027983755,
+					"disabled": true,
+					"parameters": {
+						"scale": "CardBase.Height/250"
+					}
+				},
+				{
+					"id": "set-scale",
+					"objectClass": "CardBorder",
+					"sid": 322188358162594,
+					"disabled": true,
+					"parameters": {
+						"scale": "CardBase.Height/82"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "CardImage",
+					"sid": 120563969425094,
+					"parameters": {
+						"animation": "CardBase.CardType",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "CardBase",
+					"sid": 486437785832492,
+					"parameters": {
+						"width": "Self.TargetSize*(Self.Width/Self.Height)",
+						"height": "Self.TargetSize"
+					}
+				}
+			],
+			"sid": 867067729073251,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "CardBase",
+							"sid": 987089379179012,
+							"parameters": {
+								"unique-id": "SelectedCardUID"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "CardBase",
+							"sid": 890135544153614,
+							"parameters": {
+								"instance-variable": "TargetSize",
+								"value": "100"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 915637255989457,
+							"parameters": {
+								"variable": "SelectedCardType",
+								"value": "CardBase.CardType"
+							}
+						}
+					],
+					"sid": 263136867336715
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 913932843104125
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "CardBase",
+							"sid": 322839375876378,
+							"parameters": {
+								"instance-variable": "TargetSize",
+								"value": "75"
+							}
+						}
+					],
+					"sid": 868647945093100
+				}
+			]
+		},
+		{
+			"functionName": "CreateCombatant",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "X",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 201017470318495
+				},
+				{
+					"name": "Y",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 172641991720354
+				},
+				{
+					"name": "Type",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 700214031161629
+				},
+				{
+					"name": "Template",
+					"type": "string",
+					"initialValue": "Base",
+					"comment": "",
+					"sid": 258105726660968
+				},
+				{
+					"name": "Team",
+					"type": "number",
+					"initialValue": "1",
+					"comment": "",
+					"sid": 230995524261680
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 367152824836481,
+					"parameters": {
+						"object-to-create": "Combatant",
+						"layer": "\"Peasants\"",
+						"x": "X",
+						"y": "Y",
+						"create-hierarchy": true,
+						"template-name": "Template"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Combatant",
+					"sid": 369753302284002,
+					"parameters": {
+						"instance-variable": "Type",
+						"value": "Type"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "Combatant",
+					"sid": 766253135392246,
+					"parameters": {
+						"animation": "Type",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "Combatant",
+					"sid": 456185787331999,
+					"parameters": {
+						"width": "Functions.RetrieveCardStat(Type,3)",
+						"height": "Functions.RetrieveCardStat(Type,4)"
+					}
+				},
+				{
+					"id": "set-max-speed",
+					"objectClass": "Combatant",
+					"sid": 933724386387857,
+					"behaviorType": "Pathfinding",
+					"parameters": {
+						"speed": "Functions.RetrieveCardStat(Combatant.Type,7)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Combatant",
+					"sid": 626895418899638,
+					"parameters": {
+						"instance-variable": "Team",
+						"value": "Team"
+					}
+				}
+			],
+			"sid": 876507949341456,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Combatant",
+							"sid": 171196456478558,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Fiend\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 893519604354595,
+							"parameters": [
+								"X",
+								"Y",
+								"\"Circle\"\n",
+								"\"Base\"",
+								"Team",
+								false,
+								"rgbEx(80,20,20)",
+								"50",
+								"50",
+								"2",
+								"0"
+							]
+						}
+					],
+					"sid": 536516897989358
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Combatant",
+							"sid": 948110493384765,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Greatfiend\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 863990262884977,
+							"parameters": [
+								"X",
+								"Y",
+								"\"Circle\"\n",
+								"\"Base\"",
+								"Team",
+								false,
+								"rgbEx(60,15,15)",
+								"111",
+								"111",
+								"4",
+								"0"
+							]
+						}
+					],
+					"sid": 633394520467460
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Combatant",
+							"sid": 542836302434662,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Vulture\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "start-timer",
+							"objectClass": "Combatant",
+							"sid": 145251610792965,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "1.0",
+								"type": "regular",
+								"tag": "\"Shoot\""
+							}
+						}
+					],
+					"sid": 309229499857755
+				}
+			]
+		},
+		{
+			"functionName": "CreateCard",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "X",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 832877440288582
+				},
+				{
+					"name": "Y",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 857715268084840
+				},
+				{
+					"name": "Type",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 191358617706588
+				},
+				{
+					"name": "Template",
+					"type": "string",
+					"initialValue": "Base",
+					"comment": "",
+					"sid": 682173430394668
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 975307731783986,
+					"parameters": {
+						"object-to-create": "CardBase",
+						"layer": "\"Overlay\"",
+						"x": "X",
+						"y": "Y",
+						"create-hierarchy": true,
+						"template-name": "Template"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "CardBase",
+					"sid": 210234955133550,
+					"parameters": {
+						"instance-variable": "CardType",
+						"value": "Type"
+					}
+				}
+			],
+			"sid": 517967625110035
+		},
+		{
+			"functionName": "CreateHitbox",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "X",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 559627702986561
+				},
+				{
+					"name": "Y",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 722995499201718
+				},
+				{
+					"name": "Type",
+					"type": "string",
+					"initialValue": "Circle",
+					"comment": "",
+					"sid": 161555289973826
+				},
+				{
+					"name": "Template",
+					"type": "string",
+					"initialValue": "Normal",
+					"comment": "",
+					"sid": 503859484157317
+				},
+				{
+					"name": "Team",
+					"type": "number",
+					"initialValue": "1",
+					"comment": "",
+					"sid": 762338887222253
+				},
+				{
+					"name": "SingleTarget",
+					"type": "boolean",
+					"initialValue": "false",
+					"comment": "",
+					"sid": 287537391396542
+				},
+				{
+					"name": "Color",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 454973198859030
+				},
+				{
+					"name": "Width",
+					"type": "number",
+					"initialValue": "30",
+					"comment": "",
+					"sid": 966155905518568
+				},
+				{
+					"name": "Height",
+					"type": "number",
+					"initialValue": "30",
+					"comment": "",
+					"sid": 872646401274794
+				},
+				{
+					"name": "Damage",
+					"type": "number",
+					"initialValue": "1",
+					"comment": "",
+					"sid": 668902522444722
+				},
+				{
+					"name": "Delay",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 875445019525778
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 123455667128159,
+					"parameters": {
+						"seconds": "Delay",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 670383294578638,
+					"parameters": {
+						"object-to-create": "Hitbox",
+						"layer": "\"Peasants\"",
+						"x": "X",
+						"y": "Y",
+						"create-hierarchy": false,
+						"template-name": "Template"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "Hitbox",
+					"sid": 165835228541211,
+					"parameters": {
+						"animation": "Type",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "Hitbox",
+					"sid": 682824780781164,
+					"parameters": {
+						"width": "Width",
+						"height": "Height"
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "Hitbox",
+					"sid": 945944626727697,
+					"parameters": {
+						"color": "Color"
+					}
+				},
+				{
+					"id": "move-to-bottom",
+					"objectClass": "Hitbox",
+					"sid": 647851013095353
+				}
+			],
+			"sid": 836100029347031,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 555040934730817,
+							"parameters": {
+								"variable": "SingleTarget"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 403389845892361,
+							"parameters": {
+								"instance-variable": "Team",
+								"comparison": 1,
+								"value": "Team"
+							}
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "Participant",
+							"sid": 604031385882045,
+							"parameters": {
+								"which": "nearest",
+								"x": "Hitbox.X",
+								"y": "Hitbox.Y"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Participant",
+							"sid": 692843388676912,
+							"parameters": {
+								"instance-variable": "Health",
+								"value": "Damage"
+							}
+						}
+					],
+					"sid": 394743398661198
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 418251844708910
+						},
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 868137373392912,
+							"parameters": {
+								"object": "Participant"
+							}
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "Participant",
+							"sid": 190715920516590,
+							"parameters": {
+								"object": "Hitbox"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 263083289356687,
+							"parameters": {
+								"instance-variable": "Team",
+								"comparison": 1,
+								"value": "Team"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Participant",
+							"sid": 782758025337819,
+							"parameters": {
+								"instance-variable": "Health",
+								"value": "Damage"
+							}
+						}
+					],
+					"sid": 689412888982463
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 851964475280381,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "CardBase"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 947960014909541,
+					"parameters": {
+						"first-value": "Functions.IsControlFree(\"Select\")",
+						"comparison": 4,
+						"second-value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-instvar",
+					"objectClass": "Combatant",
+					"sid": 914368365516287,
+					"parameters": {
+						"instance-variable": "MarkedForSacrifice",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 919001195427585,
+					"parameters": {
+						"variable": "Sacrificees",
+						"value": "0"
+					}
+				},
+				{
+					"id": "signal",
+					"objectClass": "System",
+					"sid": 113369507839373,
+					"parameters": {
+						"tag": "\"Selected Card\""
+					}
+				},
+				{
+					"id": "signal",
+					"objectClass": "System",
+					"sid": 169404322673199,
+					"parameters": {
+						"tag": "\"Selected Card \"&CardBase.CardType"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 919333913932575,
+					"parameters": {
+						"variable": "SelectedCardUID",
+						"value": "CardBase.UID"
+					}
+				}
+			],
+			"sid": 211552541927013,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "CardBase",
+							"sid": 655300549702317,
+							"parameters": {
+								"unique-id": "SelectedCardUID"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 468598955706985,
+							"parameters": {
+								"variable": "SelectedCardUID",
+								"value": "CardBase.UID"
+							}
+						}
+					],
+					"sid": 680981956518046
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 885495680476894
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 909115812236403,
+							"parameters": {
+								"variable": "SelectedCardUID",
+								"value": "CardBase.UID"
+							}
+						}
+					],
+					"sid": 128862657600811
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-click",
+					"objectClass": "Mouse",
+					"sid": 457827713233671,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "signal",
+					"objectClass": "System",
+					"sid": 193500812459994,
+					"parameters": {
+						"tag": "\"Click\""
+					}
+				}
+			],
+			"sid": 978513863332182,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 935873587405882,
+							"parameters": {
+								"object": "Combatant"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Combatant",
+							"sid": 305839324974028,
+							"parameters": {
+								"instance-variable": "Team",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Combatant",
+							"sid": 166217885567335,
+							"parameters": {
+								"instance-variable": "MarkedForSacrifice"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "Combatant",
+							"sid": 334465942454041,
+							"parameters": {
+								"which": "nearest",
+								"x": "Mouse.X",
+								"y": "Mouse.Y"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 145208569496790,
+							"parameters": {
+								"first-value": "Sacrificees",
+								"comparison": 2,
+								"second-value": "Functions.RetrieveCardStat(SelectedCardType,5)-0.2"
+							}
+						},
+						{
+							"id": "is-timer-running",
+							"objectClass": "Combatant",
+							"sid": 195435838339558,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"Fresh\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 854652403307046,
+							"parameters": {
+								"first-value": "Functions.RetrieveCardStat(Combatant.Type,8)",
+								"comparison": 1,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 859868256002080,
+							"parameters": {
+								"first-value": "Functions.IsControlFree(\"Mark\")",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Combatant",
+							"sid": 586134403013759,
+							"parameters": {
+								"instance-variable": "MarkedForSacrifice",
+								"value": "true"
+							}
+						},
+						{
+							"id": "instance-signal",
+							"objectClass": "Scythe",
+							"sid": 821913385718017,
+							"parameters": {
+								"tag": "\"Spin\""
+							}
+						}
+					],
+					"sid": 557060472041772
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 203156109996901
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "MouseSelectionExtensionCircle",
+							"sid": 344097799418620,
+							"parameters": {
+								"object": "Combatant"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Combatant",
+							"sid": 116749535289608,
+							"parameters": {
+								"instance-variable": "Team",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Combatant",
+							"sid": 441115589842115,
+							"parameters": {
+								"instance-variable": "MarkedForSacrifice"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "Combatant",
+							"sid": 308710674171278,
+							"parameters": {
+								"which": "nearest",
+								"x": "Mouse.X",
+								"y": "Mouse.Y"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 592981690727048,
+							"parameters": {
+								"first-value": "Sacrificees",
+								"comparison": 2,
+								"second-value": "Functions.RetrieveCardStat(SelectedCardType,5)-0.2"
+							}
+						},
+						{
+							"id": "is-timer-running",
+							"objectClass": "Combatant",
+							"sid": 171098552993651,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"Fresh\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 823764932385979,
+							"parameters": {
+								"first-value": "Functions.RetrieveCardStat(Combatant.Type,8)",
+								"comparison": 1,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 952554173234726,
+							"parameters": {
+								"first-value": "Functions.IsControlFree(\"Mark\")",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "Combatant",
+							"sid": 696651074913495,
+							"parameters": {
+								"instance-variable": "MarkedForSacrifice",
+								"value": "true"
+							}
+						},
+						{
+							"id": "instance-signal",
+							"objectClass": "Scythe",
+							"sid": 537744529660026,
+							"parameters": {
+								"tag": "\"Spin\""
+							}
+						}
+					],
+					"sid": 138879487988446
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 336996379791179,
+							"parameters": {
+								"object": "CardBase"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 917203557075255,
+							"parameters": {
+								"variable": "SelectedCardUID",
+								"comparison": 4,
+								"value": "0.4"
+							}
+						},
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "CardBase",
+							"sid": 416317007588191,
+							"parameters": {
+								"unique-id": "SelectedCardUID"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 874905203268628,
+							"parameters": {
+								"variable": "Sacrificees",
+								"comparison": 4,
+								"value": "Functions.RetrieveCardStat(CardBase.CardType,5)-0.1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 722065938069611,
+							"parameters": {
+								"first-value": "Mouse.X",
+								"comparison": 2,
+								"second-value": "415"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 538932224930298,
+							"parameters": {
+								"first-value": "Functions.IsControlFree(\"Summon\")",
+								"comparison": 4,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 211314627172487,
+							"parameters": [
+								"Mouse.X",
+								"Mouse.Y",
+								"CardBase.CardType",
+								"\"Normal\"",
+								"1"
+							]
+						},
+						{
+							"callFunction": "AddToDeck",
+							"sid": 638823206481351,
+							"parameters": [
+								"CardBase.CardType"
+							]
+						},
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 392531649148242,
+							"parameters": {
+								"tag": "\"Summoned \"&CardBase.CardType"
+							}
+						},
+						{
+							"id": "destroy",
+							"objectClass": "CardBase",
+							"sid": 488864729128705
+						}
+					],
+					"sid": 470825049624367,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for-each",
+									"objectClass": "System",
+									"sid": 558325702298824,
+									"parameters": {
+										"object": "Participant"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Participant",
+									"sid": 589557515861885,
+									"parameters": {
+										"instance-variable": "MarkedForSacrifice"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 561476954526020,
+									"parameters": {
+										"object-to-create": "IncinerationFlash",
+										"layer": "\"Peasants\"",
+										"x": "Participant.X",
+										"y": "Participant.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-magnitude",
+									"objectClass": "IncinerationFlash",
+									"sid": 691024121686090,
+									"behaviorType": "Sine",
+									"parameters": {
+										"magnitude": "max(Participant.Width+10,38)"
+									}
+								},
+								{
+									"id": "set-height",
+									"objectClass": "IncinerationFlash",
+									"sid": 639884679220262,
+									"parameters": {
+										"height": "max(Participant.Height+10,IncinerationFlash.Height)"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Participant",
+									"sid": 234457023901190
+								}
+							],
+							"sid": 358892412619506,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Participant",
+											"sid": 396574715560525,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Follower\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Participant",
+											"sid": 318036603315953,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Heretic\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 485275598296254,
+											"parameters": {
+												"seconds": "0.02",
+												"use-timescale": true
+											}
+										}
+									],
+									"sid": 899629614024364,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 415088812740353,
+													"parameters": {
+														"variable": "SelectedCardType",
+														"comparison": 0,
+														"value": "\"Long Pig\""
+													}
+												},
+												{
+													"id": "pick-all",
+													"objectClass": "System",
+													"sid": 386559682693079,
+													"parameters": {
+														"object": "Combatant"
+													}
+												},
+												{
+													"id": "pick-by-comparison",
+													"objectClass": "System",
+													"sid": 353456845417951,
+													"parameters": {
+														"object": "Combatant",
+														"expression": "Combatant.Type",
+														"comparison": 0,
+														"value": "\"Long Pig\""
+													}
+												},
+												{
+													"id": "pick-last-created",
+													"objectClass": "System",
+													"sid": 151554024505118,
+													"parameters": {
+														"object": "Combatant"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "CreateCombatant",
+													"sid": 295356283387548,
+													"parameters": [
+														"Combatant.X",
+														"Combatant.Y",
+														"\"Long Pig Meat\"",
+														"\"Normal\"",
+														"1"
+													]
+												},
+												{
+													"id": "destroy",
+													"objectClass": "Combatant",
+													"sid": 458600822620895
+												}
+											],
+											"sid": 412530072820712
+										}
+									],
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Participant",
+											"sid": 289299768560122,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Letter\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "wait",
+											"objectClass": "System",
+											"sid": 261492446180409,
+											"parameters": {
+												"seconds": "0.06",
+												"use-timescale": true
+											}
+										}
+									],
+									"sid": 396888983595523,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 726935820689690,
+													"parameters": {
+														"variable": "SelectedCardType",
+														"comparison": 0,
+														"value": "\"Letter\""
+													}
+												},
+												{
+													"id": "pick-all",
+													"objectClass": "System",
+													"sid": 805985940689824,
+													"parameters": {
+														"object": "Combatant"
+													}
+												},
+												{
+													"id": "pick-by-comparison",
+													"objectClass": "System",
+													"sid": 137111747042562,
+													"parameters": {
+														"object": "Combatant",
+														"expression": "Combatant.Type",
+														"comparison": 0,
+														"value": "\"Letter\""
+													}
+												},
+												{
+													"id": "pick-last-created",
+													"objectClass": "System",
+													"sid": 126964463013857,
+													"parameters": {
+														"object": "Combatant"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-max-speed",
+													"objectClass": "Combatant",
+													"sid": 407357731604236,
+													"behaviorType": "Pathfinding",
+													"parameters": {
+														"speed": "random(10,30)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "Combatant",
+													"sid": 530629072408650,
+													"parameters": {
+														"instance-variable": "Health",
+														"value": "random(0.2,1.8)"
+													}
+												}
+											],
+											"sid": 180483135072525
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Participant",
+											"sid": 650395516112379,
+											"parameters": {
+												"instance-variable": "Type",
+												"comparison": 0,
+												"value": "\"Long Pig Meat\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "CreateHitbox",
+											"sid": 640320657906121,
+											"parameters": [
+												"Participant.X",
+												"Participant.Y",
+												"\"Circle\"",
+												"\"Normal\"",
+												"Participant.Team",
+												false,
+												"rgba255(75,110,90,70)",
+												"75",
+												"75",
+												"1",
+												"0"
+											]
+										},
+										{
+											"callFunction": "CreateHitbox",
+											"sid": 440406956455579,
+											"parameters": [
+												"Participant.X",
+												"Participant.Y",
+												"\"Circle\"",
+												"\"Normal\"",
+												"Participant.Team",
+												false,
+												"rgba255(75,110,90,70)",
+												"75",
+												"75",
+												"1",
+												"0.5"
+											]
+										},
+										{
+											"callFunction": "CreateHitbox",
+											"sid": 101720263356330,
+											"parameters": [
+												"Participant.X",
+												"Participant.Y",
+												"\"Circle\"",
+												"\"Normal\"",
+												"Participant.Team",
+												false,
+												"rgba255(75,110,90,70)",
+												"75",
+												"75",
+												"1",
+												"1"
+											]
+										},
+										{
+											"callFunction": "CreateHitbox",
+											"sid": 733146642814023,
+											"parameters": [
+												"Participant.X",
+												"Participant.Y",
+												"\"Circle\"",
+												"\"Normal\"",
+												"Participant.Team",
+												false,
+												"rgba255(75,110,90,70)",
+												"75",
+												"75",
+												"1",
+												"1.5"
+											]
+										},
+										{
+											"callFunction": "CreateHitbox",
+											"sid": 337383546898373,
+											"parameters": [
+												"Participant.X",
+												"Participant.Y",
+												"\"Circle\"",
+												"\"Normal\"",
+												"Participant.Team",
+												false,
+												"rgba255(75,110,90,70)",
+												"75",
+												"75",
+												"1",
+												"2"
+											]
+										}
+									],
+									"sid": 163572038980172
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 894947538798062,
+							"parameters": {
+								"object": "CardBase"
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "MouseSelectionExtensionCircle",
+							"sid": 886105770193801,
+							"parameters": {
+								"object": "Combatant"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "signal",
+							"objectClass": "System",
+							"sid": 532682803384149,
+							"parameters": {
+								"tag": "\"Free Click\""
+							}
+						}
+					],
+					"sid": 266417964069226
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 152931356320649,
+					"parameters": {
+						"interval-seconds": "0.1"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 253988078741539,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "System",
+							"sid": 545634657312414,
+							"parameters": {
+								"object": "Participant"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 389961937914194,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "RetargetRange",
+							"type": "number",
+							"initialValue": "120",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 969441372364113
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 306184043081855,
+									"parameters": {
+										"variable": "TargetUID",
+										"value": "Participant.TargetUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 277210889934657,
+									"parameters": {
+										"variable": "PathfinderX",
+										"value": "Participant.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 663594159295281,
+									"parameters": {
+										"variable": "PathfinderY",
+										"value": "Participant.Y"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 772495994432868,
+									"parameters": {
+										"variable": "RetargetRange",
+										"value": "Functions.RetrieveCardStat(Participant.Type,10)"
+									}
+								}
+							],
+							"sid": 981866393892971,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-all",
+											"objectClass": "System",
+											"sid": 268927828932096,
+											"parameters": {
+												"object": "Participant"
+											}
+										},
+										{
+											"id": "pick-by-unique-id",
+											"objectClass": "Participant",
+											"sid": 485405537553909,
+											"parameters": {
+												"unique-id": "TargetUID"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 345421801091087,
+											"parameters": {
+												"first-value": "distance(PathfinderX,PathfinderY,Participant.X,Participant.Y)",
+												"comparison": 2,
+												"second-value": "RetargetRange"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 137243846061458
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 575269197549761
+										}
+									],
+									"actions": [],
+									"sid": 444249092206517,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-enabled",
+													"objectClass": "Participant",
+													"sid": 575002563429314,
+													"disabled": true,
+													"behaviorType": "Pathfinding"
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 694285996854224,
+													"parameters": {
+														"variable": "PathfinderUID",
+														"value": "int(Participant.UID)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 846088028545474,
+													"parameters": {
+														"variable": "PathfinderX",
+														"value": "Participant.X"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 758515128223017,
+													"parameters": {
+														"variable": "PathfinderY",
+														"value": "Participant.Y"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 170314108750182,
+													"parameters": {
+														"variable": "PathfinderTeam",
+														"value": "Participant.Team"
+													}
+												}
+											],
+											"sid": 658138972927220,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-all",
+															"objectClass": "System",
+															"sid": 238033108651302,
+															"parameters": {
+																"object": "Participant"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 384558732439420,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-by-comparison",
+																	"objectClass": "System",
+																	"sid": 225724397738143,
+																	"parameters": {
+																		"object": "Participant",
+																		"expression": "Participant.Team",
+																		"comparison": 1,
+																		"value": "PathfinderTeam"
+																	}
+																},
+																{
+																	"id": "pick-nearestfurthest",
+																	"objectClass": "Participant",
+																	"sid": 403351383242095,
+																	"parameters": {
+																		"which": "nearest",
+																		"x": "PathfinderX",
+																		"y": "PathfinderY"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 972510205630409,
+																	"parameters": {
+																		"variable": "TargetUID",
+																		"value": "int(Participant.UID)"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 484561230851567,
+																	"parameters": {
+																		"variable": "TargetX",
+																		"value": "Participant.X+random(-8,8)"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 627029972003234,
+																	"parameters": {
+																		"variable": "TargetY",
+																		"value": "Participant.Y+random(-8,8)"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "Participant",
+																	"sid": 566102004782585,
+																	"parameters": {
+																		"instance-variable": "TargetDebugShit",
+																		"value": "str(TargetX)&\"     \"&str(TargetY)&\"       \"&str(PathfinderTeam)&\"        \"&str(PathfinderUID)"
+																	}
+																}
+															],
+															"sid": 201142075771164,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "pick-all",
+																			"objectClass": "System",
+																			"sid": 747288026605917,
+																			"parameters": {
+																				"object": "Participant"
+																			}
+																		},
+																		{
+																			"id": "pick-by-unique-id",
+																			"objectClass": "Participant",
+																			"sid": 239271204215029,
+																			"parameters": {
+																				"unique-id": "PathfinderUID"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "destroy",
+																			"objectClass": "Participant",
+																			"sid": 149815010826078,
+																			"disabled": true
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "Participant",
+																			"sid": 132616330927346,
+																			"parameters": {
+																				"instance-variable": "TargetUID",
+																				"value": "TargetUID"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "Participant",
+																			"sid": 834573775713602,
+																			"parameters": {
+																				"instance-variable": "TargetX",
+																				"value": "TargetX"
+																			}
+																		},
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "Participant",
+																			"sid": 367421821535904,
+																			"parameters": {
+																				"instance-variable": "TargetY",
+																				"value": "TargetY"
+																			}
+																		}
+																	],
+																	"sid": 186442100863966,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 194803643825064,
+																					"parameters": {
+																						"first-value": "distance(PathfinderX,PathfinderY,TargetX,TargetY)",
+																						"comparison": 4,
+																						"second-value": "35"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "find-path",
+																					"objectClass": "Participant",
+																					"sid": 996545208631379,
+																					"behaviorType": "Pathfinding",
+																					"parameters": {
+																						"x": "TargetX",
+																						"y": "TargetY"
+																					}
+																				}
+																			],
+																			"sid": 228861230336905
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "variable",
+							"name": "PathfinderUID",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 900449522844121
+						},
+						{
+							"eventType": "variable",
+							"name": "PathfinderX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 126254179659475
+						},
+						{
+							"eventType": "variable",
+							"name": "PathfinderY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 248960509574900
+						},
+						{
+							"eventType": "variable",
+							"name": "PathfinderTeam",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 154189686486843
+						},
+						{
+							"eventType": "variable",
+							"name": "TargetUID",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 271346929165536
+						},
+						{
+							"eventType": "variable",
+							"name": "TargetX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 225938475381522
+						},
+						{
+							"eventType": "variable",
+							"name": "TargetY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 539841909475296
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-angles",
+									"objectClass": "System",
+									"sid": 513461548922408,
+									"parameters": {
+										"angle": "Participant.Pathfinding.MovingAngle",
+										"first-angle": "270",
+										"second-angle": "90"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "Participant",
+									"sid": 153949280327248,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 748882750174816
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-between-angles",
+									"objectClass": "System",
+									"sid": 383029498810832,
+									"parameters": {
+										"angle": "Participant.Pathfinding.MovingAngle",
+										"first-angle": "90",
+										"second-angle": "270"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "Participant",
+									"sid": 274039362842884,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 378730638151099
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 526390569645918,
+									"parameters": {
+										"first-value": "distance(Participant.X,Participant.Y,Participant.TargetX,Participant.TargetY)",
+										"comparison": 2,
+										"second-value": "min(Functions.RetrieveCardStat(Participant.Type,10)-2,45)"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop",
+									"objectClass": "Participant",
+									"sid": 409321782015632,
+									"behaviorType": "Pathfinding"
+								}
+							],
+							"sid": 417401525584095
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-path-found",
+					"objectClass": "Participant",
+					"sid": 905875736765001,
+					"behaviorType": "Pathfinding"
+				}
+			],
+			"actions": [
+				{
+					"id": "move-along-path",
+					"objectClass": "Participant",
+					"sid": 699024578432878,
+					"behaviorType": "Pathfinding"
+				}
+			],
+			"sid": 273209420555567
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "Combatant",
+					"sid": 262958656801698
+				}
+			],
+			"actions": [
+				{
+					"id": "start-timer",
+					"objectClass": "Combatant",
+					"sid": 922806137638941,
+					"behaviorType": "Timer",
+					"parameters": {
+						"duration": "1.0",
+						"type": "once",
+						"tag": "\"Fresh\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 530436655310634,
+					"parameters": {
+						"seconds": "0.05",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "start-timer",
+					"objectClass": "Combatant",
+					"sid": 874921179020666,
+					"behaviorType": "Timer",
+					"parameters": {
+						"duration": "Functions.RetrieveCardStat(Combatant.Type,9)",
+						"type": "regular",
+						"tag": "\"Cooldown\""
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Combatant",
+					"sid": 160261473049384,
+					"parameters": {
+						"instance-variable": "MaxHealth",
+						"value": "Functions.RetrieveCardStat(Combatant.Type,1)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Combatant",
+					"sid": 286144501940263,
+					"parameters": {
+						"instance-variable": "Health",
+						"value": "Self.MaxHealth"
+					}
+				}
+			],
+			"sid": 912239439423889
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Combatant",
+					"sid": 761863719074098,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 2,
+						"value": "0.2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Combatant",
+					"sid": 619142179543235
+				}
+			],
+			"sid": 144878558473211
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Pillar",
+					"sid": 640133745956127,
+					"parameters": {
+						"instance-variable": "Health",
+						"comparison": 2,
+						"value": "0.2"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Pillar",
+					"sid": 685782384023732
+				}
+			],
+			"sid": 601406787371564
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "Participant",
+					"sid": 496322889408102
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 549680253321249,
+					"parameters": {
+						"object-to-create": "HealthbarBG",
+						"layer": "\"Healthbars and stuff\"",
+						"x": "Participant.X",
+						"y": "Participant.Y+20",
+						"create-hierarchy": true,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "HealthbarBG",
+					"sid": 267632153177811,
+					"parameters": {
+						"instance-variable": "HolderUID",
+						"value": "Participant.UID"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 743890536120647,
+					"parameters": {
+						"seconds": "0.03",
+						"use-timescale": true
+					}
+				}
+			],
+			"sid": 205647683798757,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 628736876156330,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Goat Herd\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 744686705279518,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y-30",
+								"\"Goat\"",
+								"\"Normal\"",
+								"1"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 529496880899384,
+							"parameters": [
+								"Participant.X+22",
+								"Participant.Y-14",
+								"\"Goat\"",
+								"\"Normal\"",
+								"1"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 352675934293595,
+							"parameters": [
+								"Participant.X-9",
+								"Participant.Y+25",
+								"\"Goat\"",
+								"\"Normal\"",
+								"1"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 452568927811271,
+							"parameters": [
+								"Participant.X+9",
+								"Participant.Y+25",
+								"\"Goat\"",
+								"\"Normal\"",
+								"1"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 349063002939399,
+							"parameters": [
+								"Participant.X-22",
+								"Participant.Y-14",
+								"\"Goat\"",
+								"\"Normal\"",
+								"1"
+							]
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Participant",
+							"sid": 366140732751504
+						}
+					],
+					"sid": 586163092167833
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 293891744902041,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Pigeon Flock\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 835857245412976,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y-30",
+								"\"Pigeon\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 770905018064308,
+							"parameters": [
+								"Participant.X+22",
+								"Participant.Y-14",
+								"\"Pigeon\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 116967698605100,
+							"parameters": [
+								"Participant.X-9",
+								"Participant.Y+25",
+								"\"Pigeon\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 564367974305635,
+							"parameters": [
+								"Participant.X+9",
+								"Participant.Y+25",
+								"\"Pigeon\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 248529710515246,
+							"parameters": [
+								"Participant.X-22",
+								"Participant.Y-14",
+								"\"Pigeon\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Participant",
+							"sid": 991415763327201
+						}
+					],
+					"sid": 803309231044727
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 850909510079333,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Murder\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 184686313811089,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y-35",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 928259692413214,
+							"parameters": [
+								"Participant.X+17",
+								"Participant.Y-25",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 191312921072929,
+							"parameters": [
+								"Participant.X-23",
+								"Participant.Y+9",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 448938530510301,
+							"parameters": [
+								"Participant.X-17",
+								"Participant.Y-25",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 413796704119137,
+							"parameters": [
+								"Participant.X+23",
+								"Participant.Y+9",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 825892613560255,
+							"parameters": [
+								"Participant.X+10",
+								"Participant.Y+30",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 869694400343136,
+							"parameters": [
+								"Participant.X-10",
+								"Participant.Y+30",
+								"\"Raven\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Participant",
+							"sid": 933834718100910
+						}
+					],
+					"sid": 638028567758877
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 666203445380681,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Shoat Litter\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 831139152599033,
+							"parameters": [
+								"Participant.X-10",
+								"Participant.Y-20",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 851955539067491,
+							"parameters": [
+								"Participant.X-10",
+								"Participant.Y-10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 720459963459212,
+							"parameters": [
+								"Participant.X-20",
+								"Participant.Y-10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 684822351188076,
+							"parameters": [
+								"Participant.X+10",
+								"Participant.Y-20",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 295534136937711,
+							"parameters": [
+								"Participant.X+10",
+								"Participant.Y-10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 452302059271008,
+							"parameters": [
+								"Participant.X+20",
+								"Participant.Y-10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 581191806694926,
+							"parameters": [
+								"Participant.X+10",
+								"Participant.Y+20",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 551503635624036,
+							"parameters": [
+								"Participant.X+10",
+								"Participant.Y+10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 578843117210225,
+							"parameters": [
+								"Participant.X+20",
+								"Participant.Y+10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 851620982931967,
+							"parameters": [
+								"Participant.X-10",
+								"Participant.Y+20",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 216655820101825,
+							"parameters": [
+								"Participant.X-10",
+								"Participant.Y+10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 302443734406570,
+							"parameters": [
+								"Participant.X-20",
+								"Participant.Y+10",
+								"\"Shoat\"",
+								"\"Normal\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"id": "destroy",
+							"objectClass": "Participant",
+							"sid": 506291082911038
+						}
+					],
+					"sid": 588944865943436
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 101003257297276,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Letter\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 866433106289185,
+							"parameters": {
+								"seconds": "0.1",
+								"use-timescale": true
+							}
+						}
+					],
+					"sid": 215388780377304,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 750650040606140,
+									"parameters": {
+										"first-value": "CardBase.Count",
+										"comparison": 2,
+										"second-value": "3.8"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetNewCard",
+									"sid": 958551882663451,
+									"parameters": [
+										"\"Letter\""
+									]
+								}
+							],
+							"sid": 688788607478608
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 663526216794485,
+					"parameters": {
+						"object": "HealthbarBG"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "HealthbarBG",
+					"sid": 140444777671579,
+					"parameters": {
+						"child": "Healthbar",
+						"which": "own"
+					}
+				},
+				{
+					"id": "pick-by-unique-id",
+					"objectClass": "Participant",
+					"sid": 352755498425278,
+					"parameters": {
+						"unique-id": "HealthbarBG.HolderUID"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-width",
+					"objectClass": "HealthbarBG",
+					"sid": 656953823198198,
+					"parameters": {
+						"width": "(min(20,max(2,Participant.MaxHealth))*4)+10"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "Healthbar",
+					"sid": 330654140903743,
+					"parameters": {
+						"width": "((HealthbarBG.Width-10)*(Participant.Health/Participant.MaxHealth))+10"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Healthbar",
+					"sid": 355698142495148,
+					"parameters": {
+						"instance-variable": "HolderUID",
+						"value": "HealthbarBG.HolderUID"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "HealthbarBG",
+					"sid": 228342129541962,
+					"parameters": {
+						"x": "Participant.X",
+						"y": "Participant.Y+20"
+					}
+				}
+			],
+			"sid": 656531812768662
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-destroyed",
+					"objectClass": "Participant",
+					"sid": 602501260997397
+				},
+				{
+					"id": "pick-by-comparison",
+					"objectClass": "System",
+					"sid": 491006509917571,
+					"parameters": {
+						"object": "HealthbarBG",
+						"expression": "HealthbarBG.HolderUID",
+						"comparison": 0,
+						"value": "Participant.UID"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "HealthbarBG",
+					"sid": 445800097110655
+				}
+			],
+			"sid": 634801204027527,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 163639620082562,
+							"parameters": {
+								"instance-variable": "Special",
+								"comparison": 0,
+								"value": "\"Crystal\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 943756197521130,
+							"parameters": {
+								"instance-variable": "Special",
+								"comparison": 0,
+								"value": "\"Prime\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 143929177800806,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Participant",
+									"sid": 672328236449342,
+									"parameters": {
+										"instance-variable": "Health",
+										"comparison": 2,
+										"value": "7"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 767081521438074,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 542886168311566,
+											"parameters": {
+												"count": "10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 170831358916680,
+											"parameters": {
+												"object-to-create": "CrystalShard",
+												"layer": "\"Peasants\"",
+												"x": "Participant.X",
+												"y": "Participant.Y",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-of-motion",
+											"objectClass": "CrystalShard",
+											"sid": 183992551581059,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"angle": "random(0,360)"
+											}
+										}
+									],
+									"sid": 798355292642151,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "Participant",
+													"sid": 663099913975010,
+													"parameters": {
+														"animation": "\"Lesser\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "CrystalShard",
+													"sid": 717938829557803,
+													"parameters": {
+														"animation": "\"Blue\"&str(round(random(0.51,3.49)))",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 180949466370038
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "Participant",
+													"sid": 323042725652415,
+													"parameters": {
+														"animation": "\"Prime\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "CrystalShard",
+													"sid": 840198330614251,
+													"parameters": {
+														"animation": "\"Purple\"&str(round(random(0.51,3.49)))",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 783685949406538
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "Participant",
+													"sid": 362755884297529,
+													"parameters": {
+														"animation": "\"LesserEvil\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "CrystalShard",
+													"sid": 876341298561211,
+													"parameters": {
+														"animation": "\"Pink\"&str(round(random(0.51,3.49)))",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 598058285365069
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-animation-playing",
+													"objectClass": "Participant",
+													"sid": 349500770164805,
+													"parameters": {
+														"animation": "\"PrimeEvil\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "CrystalShard",
+													"sid": 405833846565383,
+													"parameters": {
+														"animation": "\"Red\"&str(round(random(0.51,3.49)))",
+														"from": "beginning"
+													}
+												}
+											],
+											"sid": 927473788969284
+										}
+									]
+								}
+							]
+						}
+					],
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 491675748491663,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Long Pig\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 550455717273358,
+							"parameters": {
+								"instance-variable": "Health",
+								"comparison": 2,
+								"value": "7"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 935893046358532,
+							"parameters": [
+								"Participant.X-(Participant.Width/2)",
+								"Participant.Y",
+								"\"Half Pig\"",
+								"\"Base\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 691648239475630,
+							"parameters": [
+								"Participant.X+(Participant.Width/2)",
+								"Participant.Y",
+								"\"Half Pig\"",
+								"\"Base\"",
+								"Participant.Team"
+							]
+						}
+					],
+					"sid": 766257884859133
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 125408800111726,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Half Pig\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 334305384464424,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"-2",
+								false,
+								"rgba(100,80,80,60)",
+								"80",
+								"80",
+								"-1",
+								"0"
+							]
+						}
+					],
+					"sid": 760098508334839
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 879722033768287,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Milkfiend\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 512654347818648,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"70",
+								"70",
+								"0.3",
+								"0"
+							]
+						},
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 451208547027027,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"70",
+								"70",
+								"0.3",
+								"0.4"
+							]
+						},
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 467723303052163,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"70",
+								"70",
+								"0.3",
+								"0.8"
+							]
+						},
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 478549285004969,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"70",
+								"70",
+								"0.3",
+								"1.2"
+							]
+						}
+					],
+					"sid": 691344652518300
+				},
+				{
+					"eventType": "variable",
+					"name": "Team",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 448662430865935
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 734075772789298,
+							"parameters": {
+								"instance-variable": "Special",
+								"comparison": 0,
+								"value": "\"Prime\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 787472854332042,
+							"parameters": {
+								"instance-variable": "Health",
+								"comparison": 2,
+								"value": "7"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 818881594513447,
+							"parameters": {
+								"variable": "Team",
+								"value": "Participant.Team"
+							}
+						}
+					],
+					"sid": 754521283263094,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-all",
+									"objectClass": "System",
+									"sid": 339357196956684,
+									"parameters": {
+										"object": "Participant"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Participant",
+									"sid": 493098817045347,
+									"parameters": {
+										"instance-variable": "Team",
+										"comparison": 0,
+										"value": "Team"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Participant",
+									"sid": 561101907189659,
+									"parameters": {
+										"instance-variable": "Health",
+										"value": "-100000"
+									}
+								}
+							],
+							"sid": 349509923497296
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 398033004573020,
+									"parameters": {
+										"variable": "Team",
+										"comparison": 0,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 568143979079890,
+									"parameters": {
+										"seconds": "4",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 632821257939281,
+									"parameters": {
+										"layout": "Start"
+									}
+								}
+							],
+							"sid": 559917885473233
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 264176328634003
+								}
+							],
+							"actions": [
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 818713256587965,
+									"parameters": {
+										"seconds": "4",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 369639578812013,
+									"parameters": {
+										"layout": "Start"
+									}
+								}
+							],
+							"sid": 120003087233977
+						}
+					]
+				},
+				{
+					"eventType": "variable",
+					"name": "X",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 971516515579557
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 921694236216160,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Slime\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 698485004670250,
+							"parameters": {
+								"variable": "X",
+								"value": "Participant.X"
+							}
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 194273595148566,
+							"parameters": [
+								"X-random(10,20)",
+								"Participant.Y",
+								"\"Small Slime\"",
+								"\"Base\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 645949140163663,
+							"parameters": [
+								"X+random(10,20)",
+								"Participant.Y",
+								"\"Small Slime\"",
+								"\"Base\"",
+								"Participant.Team"
+							]
+						}
+					],
+					"sid": 455036549344325
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 450124478090364,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Big Slime\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 571750970008507,
+							"parameters": {
+								"variable": "X",
+								"value": "Participant.X"
+							}
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 819367275398603,
+							"parameters": [
+								"X-random(20,35)",
+								"Participant.Y",
+								"\"Slime\"",
+								"\"Base\"",
+								"Participant.Team"
+							]
+						},
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 457164584382658,
+							"parameters": [
+								"X+random(20,35)",
+								"Participant.Y",
+								"\"Slime\"",
+								"\"Base\"",
+								"Participant.Team"
+							]
+						}
+					],
+					"sid": 842002923231881
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Participant",
+							"sid": 898461957643223,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Milk Bottle\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 261685113372679,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"30",
+								"30",
+								"2",
+								"0"
+							]
+						},
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 462776364736488,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"30",
+								"30",
+								"2",
+								"0.5"
+							]
+						},
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 451545182025597,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Participant.Team",
+								false,
+								"rgbEx(100,100,100)",
+								"30",
+								"30",
+								"2",
+								"1"
+							]
+						}
+					],
+					"sid": 758201697537638
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 544972366950686,
+					"parameters": {
+						"interval-seconds": "5"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 960789899029747,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Pentagram",
+							"sid": 374463194672445,
+							"parameters": {
+								"instance-variable": "Summon",
+								"comparison": 1,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 619742062960422,
+							"parameters": {
+								"variable": "Prepared"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCombatant",
+							"sid": 576728644088500,
+							"parameters": [
+								"Pentagram.X",
+								"Pentagram.Y",
+								"Pentagram.Summon",
+								"\"Base\"",
+								"2"
+							]
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Pentagram",
+							"sid": 925638396318442,
+							"parameters": {
+								"instance-variable": "Summon",
+								"value": "\"\""
+							}
+						}
+					],
+					"sid": 162665312791081,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "CardImage",
+									"sid": 881658959445525,
+									"parameters": {
+										"which": "nearest",
+										"x": "Pentagram.X",
+										"y": "Pentagram.Y"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "CardImage",
+									"sid": 942140057492116
+								}
+							],
+							"sid": 571450696872496
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-random-instance",
+							"objectClass": "System",
+							"sid": 540311646591501,
+							"parameters": {
+								"object": "Pentagram"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 669597935740571,
+							"parameters": {
+								"variable": "Prepared"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 107239805846783,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 663952784473406,
+									"parameters": {
+										"variable": "Set",
+										"comparison": 0,
+										"value": "\"C\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetPentagramSummon",
+									"sid": 492373819293451,
+									"parameters": [
+										"choose(choose(\"Cow\",\"Cow\",\"Pigeon Flock\"),\"Dove\")",
+										"Pentagram.UID"
+									]
+								}
+							],
+							"sid": 447760742515880
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 590500015808680
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 984214465547365,
+									"parameters": {
+										"variable": "Set",
+										"comparison": 0,
+										"value": "\"15\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetPentagramSummon",
+									"sid": 837926103198793,
+									"parameters": [
+										"choose(\"Heretic\",\"Raven\",\"Raven\",\"Dove\",\"Vulture\",\"Long Pig\")",
+										"Pentagram.UID"
+									]
+								}
+							],
+							"sid": 868521708363642
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 801152490424513
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 514813212184025,
+									"parameters": {
+										"variable": "Set",
+										"comparison": 0,
+										"value": "\"20\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetPentagramSummon",
+									"sid": 402493817382572,
+									"parameters": [
+										"choose(\"Goat\",\"Pigeon\",\"Pigeon\",\"Pigeon\",\"Goat\",\"Milkfiend\")",
+										"Pentagram.UID"
+									]
+								}
+							],
+							"sid": 697058267150766
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 819711585311489
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 190552147517221,
+									"parameters": {
+										"variable": "Set",
+										"comparison": 0,
+										"value": "\"29\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetPentagramSummon",
+									"sid": 260298621530720,
+									"parameters": [
+										"choose(choose(\"Vulture\",\"Shoat Litter\"),\"Raven\")",
+										"Pentagram.UID"
+									]
+								}
+							],
+							"sid": 278588126981343
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 830460452139295
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 710058922230245,
+									"parameters": {
+										"variable": "Set",
+										"comparison": 0,
+										"value": "\"30\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetPentagramSummon",
+									"sid": 111279432008159,
+									"parameters": [
+										"choose(choose(\"Fiend\",\"Ram\",\"Beaver\",\"Murder\"),\"Lamb\")",
+										"Pentagram.UID"
+									]
+								}
+							],
+							"sid": 292895026146341
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 669000405913235
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetPentagramSummon",
+									"sid": 889276938767472,
+									"parameters": [
+										"choose(\"Goat\",\"Pigeon\",\"Pigeon\",\"Pigeon\",\"Goat\",\"Fiend\")",
+										"Pentagram.UID"
+									]
+								}
+							],
+							"sid": 434923159491696
+						}
+					]
+				}
+			]
+		},
+		{
+			"functionName": "SetPentagramSummon",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Summon",
+					"type": "string",
+					"initialValue": "Goat",
+					"comment": "",
+					"sid": 480249344428333
+				},
+				{
+					"name": "UID",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 940031412166289
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 960151829601845,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "Pentagram",
+							"sid": 925231415950459,
+							"parameters": {
+								"unique-id": "UID"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Pentagram",
+							"sid": 648521527387268,
+							"parameters": {
+								"instance-variable": "Summon",
+								"value": "Summon"
+							}
+						},
+						{
+							"id": "spawn-another-object",
+							"objectClass": "Pentagram",
+							"sid": 987957477578885,
+							"parameters": {
+								"object": "CardImage",
+								"layer": "\"Bottom\"",
+								"image-point": "0",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "CardImage",
+							"sid": 828834077024973,
+							"parameters": {
+								"opacity": "50"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "CardImage",
+							"sid": 427024404827809,
+							"parameters": {
+								"animation": "Pentagram.Summon",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "CardImage",
+							"sid": 842380342309814,
+							"parameters": {
+								"width": "Self.Width/2",
+								"height": "Self.Height/2"
+							}
+						}
+					],
+					"sid": 596009922791532
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 320909333022312,
+					"parameters": {
+						"object": "Pentagram"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 999839705599722,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Pentagram",
+							"sid": 228577146551687,
+							"parameters": {
+								"instance-variable": "Summon",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "Pentagram",
+							"sid": 126008156620763,
+							"parameters": {
+								"color": "rgbEx255(102, 0, 0)"
+							}
+						}
+					],
+					"sid": 826333860548934
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 718462657837243
+						}
+					],
+					"actions": [
+						{
+							"id": "set-default-color",
+							"objectClass": "Pentagram",
+							"sid": 201016175702236,
+							"parameters": {
+								"color": "rgbEx255(152, 80, 80)"
+							}
+						}
+					],
+					"sid": 599946600429221
+				}
+			]
+		},
+		{
+			"functionName": "RestockCard",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Y",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 413085274735804
+				},
+				{
+					"name": "Special",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 635060528004136
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 641914430276507,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 905771896816912,
+							"parameters": {
+								"variable": "Special",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCard",
+							"sid": 442465957846944,
+							"parameters": [
+								"CardX",
+								"Y",
+								"Deck.At(0)",
+								"\"Base\""
+							]
+						},
+						{
+							"id": "delete",
+							"objectClass": "Deck",
+							"sid": 847873546103753,
+							"parameters": {
+								"index": "0",
+								"axis": "x"
+							}
+						}
+					],
+					"sid": 115999919370075
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 819415969194685
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateCard",
+							"sid": 496818880445754,
+							"parameters": [
+								"CardX",
+								"Y",
+								"Deck.At(Functions.DeckCardXID(Special))",
+								"\"Base\""
+							]
+						},
+						{
+							"id": "delete",
+							"objectClass": "Deck",
+							"sid": 568033750189638,
+							"parameters": {
+								"index": "Functions.DeckCardXID(Special)",
+								"axis": "x"
+							}
+						}
+					],
+					"sid": 419461767918396
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 256708612833466,
+					"parameters": {
+						"interval-seconds": "3"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 554608586659889,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 543924569970607,
+							"parameters": {
+								"first-value": "CardBase.Count",
+								"comparison": 2,
+								"second-value": "3.8"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 466684520780835,
+							"parameters": {
+								"variable": "Prepared"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 430420417384881,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 129886323034706,
+									"parameters": {
+										"object": "CardBase",
+										"expression": "Functions.RetrieveCardStat(CardBase.CardType,5)",
+										"comparison": 2,
+										"value": "0.1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 918941141669663,
+									"parameters": {
+										"first-value": "CardBase.Count",
+										"comparison": 2,
+										"second-value": "2.8"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetNewCard",
+									"sid": 842643909733221,
+									"parameters": [
+										"\"\""
+									]
+								}
+							],
+							"sid": 967721211783528,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 515509406828583
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SetNewCard",
+									"sid": 626325755750550,
+									"parameters": [
+										"\"Dove\""
+									]
+								}
+							],
+							"sid": 914926594763180
+						}
+					]
+				}
+			]
+		},
+		{
+			"functionName": "SetNewCard",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Special",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 112869580531049
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 663230727666833,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "CardBase",
+							"sid": 749911971054767,
+							"parameters": {
+								"which": "nearest",
+								"x": "CardX",
+								"y": "60"
+							}
+						},
+						{
+							"id": "is-between-values",
+							"objectClass": "System",
+							"sid": 439163799400351,
+							"parameters": {
+								"value": "CardBase.Y",
+								"lower-bound": "50",
+								"upper-bound": "70"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "RestockCard",
+							"sid": 250341971979907,
+							"parameters": [
+								"60",
+								"Special"
+							]
+						}
+					],
+					"sid": 471471324090724
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 766890868832801
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "CardBase",
+							"sid": 879616681051902,
+							"parameters": {
+								"which": "nearest",
+								"x": "CardX",
+								"y": "180"
+							}
+						},
+						{
+							"id": "is-between-values",
+							"objectClass": "System",
+							"sid": 317091520927969,
+							"parameters": {
+								"value": "CardBase.Y",
+								"lower-bound": "170",
+								"upper-bound": "190"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "RestockCard",
+							"sid": 734099746424191,
+							"parameters": [
+								"180",
+								"Special"
+							]
+						}
+					],
+					"sid": 680392457917343
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 607488634871595
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "CardBase",
+							"sid": 715538869406077,
+							"parameters": {
+								"which": "nearest",
+								"x": "CardX",
+								"y": "300"
+							}
+						},
+						{
+							"id": "is-between-values",
+							"objectClass": "System",
+							"sid": 793775540831620,
+							"parameters": {
+								"value": "CardBase.Y",
+								"lower-bound": "290",
+								"upper-bound": "310"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "RestockCard",
+							"sid": 840194254663158,
+							"parameters": [
+								"300",
+								"Special"
+							]
+						}
+					],
+					"sid": 606986993756064
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 148864843812772
+						},
+						{
+							"id": "pick-nearestfurthest",
+							"objectClass": "CardBase",
+							"sid": 932131979951506,
+							"parameters": {
+								"which": "nearest",
+								"x": "CardX",
+								"y": "420"
+							}
+						},
+						{
+							"id": "is-between-values",
+							"objectClass": "System",
+							"sid": 567092706317216,
+							"parameters": {
+								"value": "CardBase.Y",
+								"lower-bound": "410",
+								"upper-bound": "430"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "RestockCard",
+							"sid": 524492082003581,
+							"parameters": [
+								"420",
+								"Special"
+							]
+						}
+					],
+					"sid": 340334393264687
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 277363780127314
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "RestockCard",
+							"sid": 705429723935852,
+							"parameters": [
+								"60",
+								"Special"
+							]
+						}
+					],
+					"sid": 354920100447628
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "cursor-is-over-object",
+					"objectClass": "Mouse",
+					"sid": 690854773140478,
+					"parameters": {
+						"object": "CardBase"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "CardDescryptionBase",
+					"sid": 343999212015336,
+					"parameters": {
+						"instance-variable": "Type",
+						"value": "CardBase.CardType"
+					}
+				}
+			],
+			"sid": 898825466748459
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 489651636710080
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 123796612389883,
+					"parameters": {
+						"variable": "SelectedCardUID",
+						"comparison": 1,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "CardDescryptionBase",
+					"sid": 848731654291092,
+					"parameters": {
+						"instance-variable": "Type",
+						"value": "SelectedCardType"
+					}
+				}
+			],
+			"sid": 388514300260788
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 877488021110922
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "CardDescryptionBase",
+					"sid": 681257004827306,
+					"parameters": {
+						"child": "CardImage",
+						"which": "own"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "CardDescryptionBase",
+					"sid": 548611027019389,
+					"parameters": {
+						"instance-variable": "Type",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "CardImage",
+					"sid": 381977376449866,
+					"parameters": {
+						"animation": "\"Invisible\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "DescriptionText",
+					"sid": 345160818286547,
+					"parameters": {
+						"text": "\"\""
+					}
+				}
+			],
+			"sid": 478012844474540
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "CardDescryptionBase",
+					"sid": 962737540368317,
+					"parameters": {
+						"instance-variable": "Type",
+						"comparison": 1,
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "CardDescryptionBase",
+					"sid": 773452438658477,
+					"parameters": {
+						"child": "CardBorder",
+						"which": "own"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "CardDescryptionBase",
+					"sid": 796177321786252,
+					"parameters": {
+						"child": "CardImage",
+						"which": "own"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "CardImage",
+					"sid": 232630909834936,
+					"parameters": {
+						"animation": "CardDescryptionBase.Type",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "DescriptionText",
+					"sid": 706537279424849,
+					"parameters": {
+						"text": "CardDescryptionBase.Type&\"\nCost: \"&str(Functions.RetrieveCardStat(CardDescryptionBase.Type,5))&\" Sacrifices\nMovement Speed: \"&str(Functions.RetrieveCardStat(CardDescryptionBase.Type,7))&\"\nHealth: \"&str(Functions.RetrieveCardStat(CardDescryptionBase.Type,1))&\"\nDamage per Second: \"&str(Functions.RetrieveCardStat(CardDescryptionBase.Type,2))&\"\nWorth \"&str(Functions.RetrieveCardStat(CardDescryptionBase.Type,6))&\" Sacrifice(s)\""
+					}
+				}
+			],
+			"sid": 464070377667250
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 631908572767007,
+					"parameters": {
+						"first-value": "MouseSelectionExtensionCircle.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 785687709591141,
+					"parameters": {
+						"object-to-create": "MouseSelectionExtensionCircle",
+						"layer": "\"Overlay\"",
+						"x": "Mouse.X",
+						"y": "Mouse.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				}
+			],
+			"sid": 817715942482886
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 344671418066879,
+					"parameters": {
+						"first-value": "Sacrificees",
+						"comparison": 2,
+						"second-value": "Functions.RetrieveCardStat(SelectedCardType,5)-0.2"
+					}
+				},
+				{
+					"id": "pick-by-unique-id",
+					"objectClass": "CardBase",
+					"sid": 663487600609627,
+					"parameters": {
+						"unique-id": "SelectedCardUID"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 798385772063052,
+					"parameters": {
+						"variable": "SacrificeView",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 748657826442559
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 673682550775080
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 192010641974700,
+					"parameters": {
+						"variable": "SacrificeView",
+						"value": "false"
+					}
+				},
+				{
+					"id": "signal",
+					"objectClass": "System",
+					"sid": 505202557810133,
+					"parameters": {
+						"tag": "\"CanSummon\""
+					}
+				}
+			],
+			"sid": 690305727383298
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "Combatant",
+					"sid": 721306683888792,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Shoot\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 222255559028161,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Combatant",
+							"sid": 852125488287617,
+							"parameters": {
+								"instance-variable": "Type",
+								"comparison": 0,
+								"value": "\"Vulture\""
+							}
+						},
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "Participant",
+							"sid": 364902363895975,
+							"parameters": {
+								"unique-id": "Combatant.TargetUID"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 456369030155404,
+							"parameters": {
+								"first-value": "distance(Combatant.X,Combatant.Y,Participant.X,Participant.Y)",
+								"comparison": 2,
+								"second-value": "250"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 476687242122920,
+							"disabled": true,
+							"parameters": {
+								"first-value": "distance(Combatant.X,Combatant.Y,Participant.X,Participant.Y)",
+								"comparison": 4,
+								"second-value": "45"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 719772665051787,
+							"parameters": {
+								"object-to-create": "ProjectileVisual",
+								"layer": "\"Peasants\"",
+								"x": "Combatant.X",
+								"y": "Combatant.Y",
+								"create-hierarchy": false,
+								"template-name": "\"Bone\""
+							}
+						},
+						{
+							"id": "set-angle-of-motion",
+							"objectClass": "ProjectileVisual",
+							"sid": 345620996299403,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"angle": "angle(Self.X,Self.Y,Participant.X,Participant.Y)"
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "ProjectileVisual",
+							"sid": 549320974482312,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "distance(Combatant.X,Combatant.Y,Participant.X,Participant.Y)*2"
+							}
+						},
+						{
+							"callFunction": "CreateHitbox",
+							"sid": 417343433494648,
+							"parameters": [
+								"Participant.X",
+								"Participant.Y",
+								"\"Circle\"",
+								"\"Normal\"",
+								"Combatant.Team",
+								true,
+								"rgbEx(100,100,100)",
+								"2",
+								"2",
+								"Functions.RetrieveCardStat(Combatant.Type,2)/3",
+								"0.45"
+							]
+						}
+					],
+					"sid": 554560954797400
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 255698223871419,
+					"parameters": {
+						"variable": "SacrificeView"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "Scythe",
+					"sid": 102272032146229,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "Scythe",
+					"sid": 537308444108195,
+					"parameters": {
+						"opacity": "100"
+					}
+				}
+			],
+			"sid": 919299439225484,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 147274783455972,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 450171107177514,
+							"parameters": {
+								"first-value": "SacrificeCounter.Count",
+								"comparison": 2,
+								"second-value": "Functions.RetrieveCardStat(SelectedCardType,5)-0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 196336089784579,
+							"parameters": {
+								"object-to-create": "SacrificeCounter",
+								"layer": "\"Overlay\"",
+								"x": "150+(SacrificeCounter.Count*30)",
+								"y": "50",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SacrificeCounter",
+							"sid": 732434384980291,
+							"parameters": {
+								"instance-variable": "Index",
+								"value": "SacrificeCounter.Count"
+							}
+						}
+					],
+					"sid": 138935692134417
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 306672356287826
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 329680653335095
+				}
+			],
+			"actions": [],
+			"sid": 268586147799691,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-visible",
+							"objectClass": "Scythe",
+							"sid": 430434930254450
+						}
+					],
+					"actions": [
+						{
+							"id": "restart-fade",
+							"objectClass": "Scythe",
+							"sid": 683074206904742,
+							"behaviorType": "Fade"
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 524513243726051,
+							"parameters": {
+								"seconds": "0.5",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "Scythe",
+							"sid": 109876837940057,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 532833906167080
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-instance-signal",
+					"objectClass": "Scythe",
+					"sid": 967253532377314,
+					"parameters": {
+						"tag": "\"Spin\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-acceleration",
+					"objectClass": "Scythe",
+					"sid": 633974791859553,
+					"behaviorType": "Rotate",
+					"parameters": {
+						"acceleration": "-50000/7"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 839890415007052,
+					"parameters": {
+						"seconds": "0.14",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-acceleration",
+					"objectClass": "Scythe",
+					"sid": 614920991777148,
+					"behaviorType": "Rotate",
+					"parameters": {
+						"acceleration": "0"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 185368119793986,
+					"parameters": {
+						"seconds": "0.22",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-acceleration",
+					"objectClass": "Scythe",
+					"sid": 298777602158534,
+					"behaviorType": "Rotate",
+					"parameters": {
+						"acceleration": "50000/7"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 523782515158470,
+					"parameters": {
+						"seconds": "0.14",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-acceleration",
+					"objectClass": "Scythe",
+					"sid": 322492790675438,
+					"behaviorType": "Rotate",
+					"parameters": {
+						"acceleration": "0"
+					}
+				},
+				{
+					"id": "set-speed",
+					"objectClass": "Scythe",
+					"sid": 144835498216421,
+					"behaviorType": "Rotate",
+					"parameters": {
+						"speed": "0"
+					}
+				},
+				{
+					"id": "set-angle",
+					"objectClass": "Scythe",
+					"sid": 455622969403045,
+					"parameters": {
+						"angle": "230"
+					}
+				}
+			],
+			"sid": 936804498048965
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 840643539242374,
+					"parameters": {
+						"object": "SacrificeCounter"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 412709615834328,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "SacrificeCounter",
+							"sid": 133829688166820,
+							"parameters": {
+								"instance-variable": "Index",
+								"comparison": 2,
+								"value": "Sacrificees+0.00001"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "SacrificeCounter",
+							"sid": 328877994407578,
+							"parameters": {
+								"opacity": "100"
+							}
+						}
+					],
+					"sid": 315147408173376
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 737568539501360
+						}
+					],
+					"actions": [
+						{
+							"id": "set-opacity",
+							"objectClass": "SacrificeCounter",
+							"sid": 280040571231790,
+							"parameters": {
+								"opacity": "50"
+							}
+						}
+					],
+					"sid": 365720999683200
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "SacrificeCounter",
+							"sid": 544596198201471,
+							"parameters": {
+								"instance-variable": "Index",
+								"comparison": 4,
+								"value": "Functions.RetrieveCardStat(SelectedCardType,5)+0.00001"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "destroy",
+							"objectClass": "SacrificeCounter",
+							"sid": 792224925059221
+						}
+					],
+					"sid": 768887184850291
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-arrived",
+					"objectClass": "Morgi",
+					"sid": 758156225622680,
+					"behaviorType": "MoveTo"
+				}
+			],
+			"actions": [
+				{
+					"id": "signal",
+					"objectClass": "System",
+					"sid": 109956843403354,
+					"parameters": {
+						"tag": "\"Morgi Arrived\""
+					}
+				}
+			],
+			"sid": 531100050518520
+		},
+		{
+			"functionName": "CreateDialogue",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 733939695164058,
+					"parameters": {
+						"object-to-create": "DialogueBox",
+						"layer": "\"Overlay\"",
+						"x": "427",
+						"y": "480",
+						"create-hierarchy": true,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "SpeakerBubble",
+					"sid": 932947164204423,
+					"parameters": {
+						"x": "DialogueBox.ImagePointX(\"BubbleSpot\")",
+						"y": "DialogueBox.ImagePointY(\"BubbleSpot\")"
+					}
+				},
+				{
+					"id": "set-position-to-another-object",
+					"objectClass": "SpeakerText",
+					"sid": 532488456826022,
+					"parameters": {
+						"object": "SpeakerBubble",
+						"image-point-optional": "0"
+					}
+				}
+			],
+			"sid": 653673032094232
+		},
+		{
+			"functionName": "SetDialogue",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "SpeakerName",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 914736154364754
+				},
+				{
+					"name": "SpeakerImage",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 939317871281858
+				},
+				{
+					"name": "Text",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 613571128303950
+				},
+				{
+					"name": "Size",
+					"type": "number",
+					"initialValue": "12",
+					"comment": "",
+					"sid": 695318442210962
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 706893930284647,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 260029930165687,
+							"parameters": {
+								"first-value": "DialogueBox.Count",
+								"comparison": 4,
+								"second-value": "0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "SetDialogueValues",
+							"sid": 329330487368765,
+							"parameters": [
+								"SpeakerName",
+								"SpeakerImage",
+								"Text",
+								"Size"
+							]
+						}
+					],
+					"sid": 866138657970172
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 892924981421769
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CreateDialogue",
+							"sid": 207547227636211
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 599990028084684,
+							"parameters": {
+								"seconds": "0.02",
+								"use-timescale": true
+							}
+						},
+						{
+							"callFunction": "SetDialogueValues",
+							"sid": 620964610927812,
+							"parameters": [
+								"SpeakerName",
+								"SpeakerImage",
+								"Text",
+								"Size"
+							]
+						}
+					],
+					"sid": 691442853784352
+				}
+			]
+		},
+		{
+			"functionName": "SetDialogueValues",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "SpeakerName",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 653715477336269
+				},
+				{
+					"name": "SpeakerImage",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 296878422393278
+				},
+				{
+					"name": "Text",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 165112890999273
+				},
+				{
+					"name": "Size",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 139093262974363
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 464800840083749,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "pick-children",
+							"objectClass": "DialogueBox",
+							"sid": 175627610523896,
+							"parameters": {
+								"child": "DialogueText",
+								"which": "own"
+							}
+						},
+						{
+							"id": "pick-children",
+							"objectClass": "DialogueBox",
+							"sid": 180579429846410,
+							"parameters": {
+								"child": "SpeakerText",
+								"which": "own"
+							}
+						},
+						{
+							"id": "pick-children",
+							"objectClass": "DialogueBox",
+							"sid": 242195701083476,
+							"parameters": {
+								"child": "SpeakerBubble",
+								"which": "own"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "SpeakerText",
+							"sid": 867694544708200,
+							"parameters": {
+								"text": "SpeakerName"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "DialogueText",
+							"sid": 698992917795563,
+							"parameters": {
+								"text": "Text"
+							}
+						},
+						{
+							"id": "set-font-size",
+							"objectClass": "DialogueText",
+							"sid": 654729278766629,
+							"parameters": {
+								"size-pt": "Size"
+							}
+						}
+					],
+					"sid": 770341799840779
+				}
+			]
+		},
+		{
+			"functionName": "IsControlFree",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "number",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Control",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 536707985991213
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 557011322819432,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 667708796329024,
+							"parameters": {
+								"variable": "ControlBind",
+								"comparison": 0,
+								"value": "\"\""
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 412852695062621,
+							"parameters": {
+								"variable": "Prepared"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-function-return-value",
+							"objectClass": "Functions",
+							"sid": 557822842722909,
+							"parameters": {
+								"value": "1"
+							}
+						}
+					],
+					"sid": 119316970174267
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 547224235512231
+						}
+					],
+					"actions": [],
+					"sid": 991526074879087,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 851207834506978,
+									"parameters": {
+										"variable": "ControlBind",
+										"comparison": 0,
+										"value": "Control"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 458963870190440,
+									"parameters": {
+										"value": "1"
+									}
+								}
+							],
+							"sid": 930188227824631
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 328994008673027
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 274469712559259,
+									"parameters": {
+										"value": "-1"
+									}
+								}
+							],
+							"sid": 674599168630685
+						}
+					]
+				}
+			]
+		},
+		{
+			"functionName": "AddToDeck",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Value",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 675429133614140
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "insert",
+					"objectClass": "Deck",
+					"sid": 912181120523487,
+					"parameters": {
+						"value": "Value",
+						"index": "round(random(0.53,0.47+Deck.Width))",
+						"axis": "x"
+					}
+				}
+			],
+			"sid": 792956234231761
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 612436934505616,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "Firetrash"
+					}
+				},
+				{
+					"id": "pick-parent",
+					"objectClass": "Firetrash",
+					"sid": 462715240625606,
+					"parameters": {
+						"parent": "CardBase",
+						"which": "own"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 694603835936421,
+					"parameters": {
+						"variable": "Prepared"
+					}
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "AddToDeck",
+					"sid": 428368910934310,
+					"parameters": [
+						"CardBase.CardType"
+					]
+				},
+				{
+					"id": "destroy",
+					"objectClass": "CardBase",
+					"sid": 624226565349663
+				}
+			],
+			"sid": 909761667215909
+		}
+	],
+	"sid": 627913992211435
+}

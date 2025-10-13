@@ -1,0 +1,100 @@
+{
+	"name": "Scythe",
+	"plugin-id": "Sprite",
+	"sid": 499026132946229,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Rotate",
+			"name": "Rotate",
+			"sid": 573666960322152
+		},
+		{
+			"behaviorId": "Fade",
+			"name": "Fade",
+			"sid": 597764645406084
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 333,
+						"height": 240,
+						"originX": 0.2042042042042042,
+						"originY": 0.625,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6682530,
+						"collisionPoly": {
+							"points": [
+								0.2972972972972973,
+								0,
+								0.8798798798798799,
+								0,
+								0.8798798798798799,
+								1,
+								0.2972972972972973,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 904907315900876,
+				"name": "Normal",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 247,
+						"height": 109,
+						"originX": 0.21052631578947367,
+						"originY": 0.8027522935779816,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5052605,
+						"collisionPoly": {
+							"points": [
+								1,
+								1,
+								0.23886639676113364,
+								1,
+								0.23886639676113364,
+								0,
+								1,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 911406886212246,
+				"name": "Shitty Prototype",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

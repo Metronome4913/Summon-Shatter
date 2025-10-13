@@ -1,0 +1,10 @@
+{
+	"name": "DialogueText",
+	"plugin-id": "Text",
+	"sid": 720561575551090,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

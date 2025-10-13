@@ -1,0 +1,17 @@
+{
+	"name": "Viewpoints",
+	"plugin-id": "Sprite",
+	"sid": 313428419666688,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "scrollto",
+			"name": "ScrollTo",
+			"sid": 193565690018874
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"MenuViewpoint"
+	]
+}
